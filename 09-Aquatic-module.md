@@ -1,3 +1,7 @@
+# Summary
+
+p.m.
+
 # Introduction
 
 The Aquatic module is implemented as different separate submodules of
@@ -7,30 +11,32 @@ environmental pressures. In addition to these submodules several
 preprocessing modules are available to create various input dataset for
 the Aquatic module.
 
-# Resolution
+# The module
+
+## Resolution
 
 The Aquatic module is designed to work with various raster resolutions.
 The created submodules are tested using rasters with a 30 arc-sec
 resolution. Using 5 arc-min raster should be possible but is not tested.
 
-# Water types
+## Water types
 
 The Aquatic module is developed to be highly flexible regarding to the
 input it needs. During the development process the following water types
 were used.
-
-  -------------------------------
+```
   Types
+  -------------------------------
   Lakes (deep and shallow)
   Reservoirs (deep and shallow)
   Rivers
   Floodplains
   Wetlands
-  -------------------------------
+```
 
 Water types from different sources are converted to these water types.
 
-# Working with fractions
+## Working with fractions
 
 The Aquatic module calculates biodiversity impacts (MSA) for the
 watertypes mentioned above. In contrast to the terrestric types of
@@ -52,8 +58,9 @@ final MSA is calculated by weighting the seperate MSA by fraction.
 
 The Aquatic module uses the following input datasets.
 
-  ---------------------------------------- -----------------------------------------------------------
+```
   Type                                     Description
+  ---------------------------------------- -----------------------------------------------------------
   River fractions                          Raster with river fractions.
   Floodplain fractions                     Raster with floodplain fractions.
   Lake fractions (shallow and deep)        Rasters with shallow and deep lake fractions.
@@ -62,18 +69,18 @@ The Aquatic module uses the following input datasets.
   Upstream distance to dams                Raster with upstream distance to dams (km).
   Downstream distance to dams              Raster with downstream distance to dams.
   River fragment length                    Raster with river river fragment lengths (km).
-  Damdensity                               Raster with damdensity (km^-2^).
+  Damdensity                               Raster with damdensity (km-2).
   River connectivity Index (RCI)           Raster with river connectivity Index (RCI)
-  Actual discharge per month               Rasters with actual discharge per month (m^3^/s).
-  Reference discharge per month            Rasters with reference discharge per month (m^3^/s).
-  Mean reference discharge per month       Rasters with mean reference discharge per month (m^3^/s).
+  Actual discharge per month               Rasters with actual discharge per month (m3/s).
+  Reference discharge per month            Rasters with reference discharge per month (m3/s).
+  Mean reference discharge per month       Rasters with mean reference discharge per month (m3/s).
   Land-use                                 Raster with land-use (10 arcsec).
   Catchments                               Raster with catchments.
   River flow directions                    Raster with river flow directions.
   Water temperatuur per month              Rasters with water temperatuur per month (ÂºC).
-  N concentration                          Raster with N concentration (g/m^3^).
-  P concentration                          Raster with P concentration (g/m^3^).
-  ---------------------------------------- -----------------------------------------------------------
+  N concentration                          Raster with N concentration (g/m3).
+  P concentration                          Raster with P concentration (g/m3).
+```
 
 Most of these input dataset can be create using the various
 preprocessing modules.
@@ -82,11 +89,12 @@ preprocessing modules.
 
 The Aquatic module will calculate the following output datasets.
 
-  --------------------------------- --------------------------------------------------------------------------------------
+```
   Type                              Description
+  --------------------------------- --------------------------------------------------------------------------------------
   Aquatic MSA                       Raster with aquatic MSA.
   Concentration of cyano bacteria   Raster with the concentration (g ww/m^3^) of cyano bacteria in lakes and reservoirs.
-  --------------------------------- --------------------------------------------------------------------------------------
+```
 
 When calculating the output data sets various intermediate data sets are
 created.
@@ -97,25 +105,23 @@ To prepare the input data for the various submodules the following
 preprocessing scripts are created. These scripst are located in the
 */Preprocessing* directory.
 
-GLOBIO_AquaticConnectedRivers.py
+![\
+Figure 1: Aquatic Preprocessing
+submodules](Pictures/20000130000071EB00006CD20DD22A13B707CBAB.svm){width="17cm"
+height="16.24cm"}
 
-+--------------+-----------------------------------------------------------+-----+
-| Description: | Converts splitted river segments to rivers (multi-lines). |     |
-+--------------+-----------------------------------------------------------+-----+
-| Input:       | Shapefile with river segments.                            | RIV |
-+--------------+-----------------------------------------------------------+-----+
-| Output:      | Shapefile with connected river segments.                  | OUT |
-+--------------+-----------------------------------------------------------+-----+
-| Pseudocode:  | for all river segments from RIV do:                       |     |
-|              |                                                           |     |
-|              | CON = get connected lines to segment start/endpoint.      |     |
-|              |                                                           |     |
-|              | Convert CON to multi-line.                                |     |
-|              |                                                           |     |
-|              | Add multi-line to OUT.                                    |     |
-+--------------+-----------------------------------------------------------+-----+
-
-GLOBIO_AquaticConvert.py
+## GLOBIO_AquaticConnectedRivers.py
+```
+Description:  Converts splitted river segments to rivers (multi-lines).
+Input:        Shapefile with river segments.                              RIV
+Output:       Shapefile with connected river segments.                    OUT
+Pseudocode:   for all river segments from RIV do:
+                CON = get connected lines to segment start/endpoint.
+                Convert CON to multi-line.
+                Add multi-line to OUT.
+```
+## GLOBIO_AquaticConvert.py
+```
 
   -------------- -------------------------------------- --
   Description:   Performs several conversion actions.   
@@ -123,13 +129,11 @@ GLOBIO_AquaticConvert.py
   Output:        Various data sets.                     
   Pseudocode:    \-                                     
   -------------- -------------------------------------- --
+```
 
-![\
-Figure 1: Aquatic Preprocessing
-submodules](Pictures/20000130000071EB00006CD20DD22A13B707CBAB.svm){width="17cm"
-height="16.24cm"}
 
-GLOBIO_AquaticDrainageToRivers.py
+## GLOBIO_AquaticDrainageToRivers.py
+```
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Extracts river segments from drainage line    |     |
@@ -155,8 +159,10 @@ GLOBIO_AquaticDrainageToRivers.py
 |              |                                               |     |
 |              | Add drainage line to OUT.                     |     |
 +--------------+-----------------------------------------------+-----+
+```
 
-GLOBIO_AquaticDrainageToRivers_V2.py
+## GLOBIO_AquaticDrainageToRivers_V2.py
+
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Extracts river segments from drainage line    |     |
@@ -187,7 +193,7 @@ GLOBIO_AquaticDrainageToRivers_V2.py
 |              | Add drainage line to OUT.                     |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_AquaticFractions.py
+## GLOBIO_AquaticFractions.py
 
 +--------------+---------------------------------------------+-------+
 | Description: | Merges watertype fractions from different   |       |
@@ -287,7 +293,7 @@ GLOBIO_AquaticFractions.py
 |              | TOTF = TOTF - DIFF                          |       |
 +--------------+---------------------------------------------+-------+
 
-GLOBIO_AquaticFragmentationDamDensity.py
+## GLOBIO_AquaticFragmentationDamDensity.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the damdensity as an indicator for |     |
@@ -314,7 +320,7 @@ GLOBIO_AquaticFragmentationDamDensity.py
 |              | OUT = SUM / AREA                              |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_AquaticFragmentationFragmentLength.py
+## GLOBIO_AquaticFragmentationFragmentLength.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the river fragment length as an    |     |
@@ -346,7 +352,7 @@ GLOBIO_AquaticFragmentationFragmentLength.py
 |              | OUT = length                                  |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_AquaticFragmentationRCI.py
+## GLOBIO_AquaticFragmentationRCI.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the River Connectivity Index (RCI) |     |
@@ -403,7 +409,7 @@ GLOBIO_AquaticFragmentationRCI.py
 |              | OUT = get corresponding rci from RCIS.        |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_AquaticLakeReservoirFractions.py
+## GLOBIO_AquaticLakeReservoirFractions.py
 
 +--------------+---------------------------------------------+-------+
 | Description: | Calculates fractions for shallow or deep    |       |
@@ -494,7 +500,7 @@ GLOBIO_AquaticLakeReservoirFractions.py
 |              | Save to OUTDR.                              |       |
 +--------------+---------------------------------------------+-------+
 
-GLOBIO_AquaticRiverFractions.py
+## GLOBIO_AquaticRiverFractions.py
 
 +--------------+----------------------------------------------+------+
 | Description: | Calculates fractions for rivers.             |      |
@@ -530,7 +536,7 @@ GLOBIO_AquaticRiverFractions.py
 |              | OUTF = CORRA / TOTAREA                       |      |
 +--------------+----------------------------------------------+------+
 
-GLOBIO_AquaticRiverFractions_V2.py
+## GLOBIO_AquaticRiverFractions_V2.py
 
 +--------------+----------------------------------------------+------+
 | Description: | Calculates fractions for rivers.             |      |
@@ -592,7 +598,7 @@ GLOBIO_AquaticRiverFractions_V2.py
 |              | OUTF = CORRAREA / TOTAREA                    |      |
 +--------------+----------------------------------------------+------+
 
-GLOBIO_AquaticRiverFragments.py
+## GLOBIO_AquaticRiverFragments.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Creates river fragments (i.e. parts separated |     |
@@ -634,7 +640,7 @@ GLOBIO_AquaticRiverFragments.py
 |              | Add river fragment to OUT.                    |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_AquaticSplitRivers.py
+## GLOBIO_AquaticSplitRivers.py
 
 +--------------+--------------------------------------------------+------+
 | Description: | Splits river segments at (nearby) dam locations. |      |
@@ -674,7 +680,7 @@ GLOBIO_AquaticSplitRivers.py
 |              | Add river segment to OUTR.                       |      |
 +--------------+--------------------------------------------------+------+
 
-GLOBIO_AquaticStreamflow30sec
+## GLOBIO_AquaticStreamflow30sec
 
 +--------------+---------------------------------------------+-------+
 | Description: | Creates a 30 arcsec raster with downscaled  |       |
@@ -723,7 +729,7 @@ GLOBIO_AquaticStreamflow30sec
 To create the output data sets the following submodules are created.
 These scripts are located in the */Calculations* directory.
 
-GLOBIO_CalcAquaticAAPFD.py
+## GLOBIO_CalcAquaticAAPFD.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the Ammended Annual Proportional   |     |
@@ -760,7 +766,7 @@ Figure 2: Aquatic
 submodules](Pictures/2000018D00006EE900007A6E2D145E00F79A449C.svm){width="17cm"
 height="18.766cm"}
 
-GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
+## GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
 
 +--------------+-------------------------------------------+-----+
 | Description: | Calculates the AAPFD MSA for floodplains. |     |
@@ -802,7 +808,7 @@ GLOBIO_CalcAquaticFloodplainMSA.py
 |              | OUT = LUM \* AAM                                      |     |
 +--------------+-------------------------------------------------------+-----+
 
-GLOBIO_CalcAquaticFRHLU.py
+## GLOBIO_CalcAquaticFRHLU.py
 
 +--------------+---------------------------------------------+-------+
 | Description: | Calculates the anthropogenic landuse        |       |
@@ -844,7 +850,7 @@ GLOBIO_CalcAquaticFRHLU.py
 |              | total accumulative area.                    |       |
 +--------------+---------------------------------------------+-------+
 
-GLOBIO_CalcAquaticLakeDeepMSA.py
+## GLOBIO_CalcAquaticLakeDeepMSA.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the aquatic MSA for deep lakes.    |     |
@@ -890,7 +896,7 @@ GLOBIO_CalcAquaticLakeDeepMSA.py
 |              | OUT = P_MSA                                   |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
+## GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
 
 +--------------+----------------------------------------------+------+
 | Description: | Calculates the concentration of cyano        |      |
@@ -969,7 +975,7 @@ GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
 |              | max(PC,CB_D)) - CB_E,CB_F) \* FTNTP \* FT    |      |
 +--------------+----------------------------------------------+------+
 
-GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
+## GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the median surface water           |     |
@@ -1004,7 +1010,7 @@ GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
 |              | OUT = median across months                    |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticLakeShallowMSA.py
+## GLOBIO_CalcAquaticLakeShallowMSA.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the aquatic MSA for shallow lakes. |     |
@@ -1050,7 +1056,7 @@ GLOBIO_CalcAquaticLakeShallowMSA.py
 |              | OUT = P_MSA                                   |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticMSA.py
+## GLOBIO_CalcAquaticMSA.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the total aquatic MSA.             |     |
@@ -1105,7 +1111,7 @@ GLOBIO_CalcAquaticMSA.py
 |              | OUT = SumMSA / SumFR                          |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticReservoirMSA.py
+## GLOBIO_CalcAquaticReservoirMSA.py
 
 +--------------+--------------------------------------------+-----+
 | Description: | Calculates the aquatic MSA for reservoirs. |     |
@@ -1147,7 +1153,7 @@ GLOBIO_CalcAquaticRiverAAPFDMSA.py
 |              | OUT = max(A,B \* log10(AA + D) + C)  |     |
 +--------------+--------------------------------------+-----+
 
-GLOBIO_CalcAquaticRiverFragmentationMSA.py
+## GLOBIO_CalcAquaticRiverFragmentationMSA.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the aquatic MSA for river          |     |
@@ -1185,7 +1191,7 @@ GLOBIO_CalcAquaticRiverFragmentationMSA.py
 |              | \* DD + F \* RCI                              |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticRiverFRHLUMSA.py
+## GLOBIO_CalcAquaticRiverFRHLUMSA.py
 
 +--------------+-----------------------------------------+-----+
 | Description: | Calculates the landuse MSA for rivers.  |     |
@@ -1229,7 +1235,7 @@ GLOBIO_CalcAquaticRiverMSA.py
 |              | OUT = LM \* AM                                      |     |
 +--------------+-----------------------------------------------------+-----+
 
-GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
+## GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
 
 +--------------+-----------------------------------------------+-----+
 | Description: | Calculates the aquatic landuse MSA for        |     |
@@ -1251,7 +1257,7 @@ GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
 |              | OUT = 1.0 - A \* LUF                          |     |
 +--------------+-----------------------------------------------+-----+
 
-GLOBIO_CalcAquaticWetlandLossFractions.py
+## GLOBIO_CalcAquaticWetlandLossFractions.py
 
 +--------------+----------------------------------------------+------+
 | Description: | Calculates the fractions of loss and actual  |      |
@@ -1288,7 +1294,7 @@ GLOBIO_CalcAquaticWetlandLossFractions.py
 |              | OUTA = WF - OUTL                             |      |
 +--------------+----------------------------------------------+------+
 
-GLOBIO_CalcAquaticWetlandMSA.py
+## GLOBIO_CalcAquaticWetlandMSA.py
 
 +--------------+-------------------------------------------------------+-----+
 | Description: | Calculates the aquatic MSA for wetlands.              |     |
@@ -1340,7 +1346,9 @@ To use the Aquatic submodules in your run configuration script you must
 include the submodules by adding the following line at the beginning of
 your script:
 
+```
 INCLUDE Globio_Aquatic.glo
+```
 
 # Starting a run within Linux
 
@@ -1348,18 +1356,22 @@ In Linux open a terminal window and go to the directory where GLOBIO 4
 is installed (for example /Globio4/src/Globio). Type the following
 command:
 
+```bash
 cd /Globio4/src/Globio
+```
 
-CAUTION: Be sure you have installed the extra libraries and software and
-you have defined the environment variable *TAUDEMPATH* in the *globio4*
-shellscript.
+> CAUTION: Be sure you have installed the extra libraries and software and
+> you have defined the environment variable *TAUDEMPATH* in the *globio4*
+> shellscript.
 
 Create your own configuration script or edit the existing configuration
 file *Run_Aquatic_All.glo* in the directory *Scripts*. Modify the paths
 and other settings to meet your needs. To run the script type the
 following command.
 
+```bash
 globio Run_Aquatic_All.glo
+```
 
 After the script is finished the results can be found in the output
 directory specified in the script.

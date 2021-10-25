@@ -7,15 +7,20 @@ The GLOBIO 4.1 framework and model are programmed in Python (version
 3.9). For performing specific geographical calculations and data
 analysis several Python libraries are used. These include:
 
--   Numpy (1.19.4) library for very fast raster calculations
--   SciPy (1.5.3) library with additional scientific (raster) algorithms
--   Pandas (1.1.4) library for data analysis
--   GDAL/OGR (3.1.4) library for accessing vector and raster data, and
-    geospatial algorithms
--   Shapely (1.7.1) library for dealing with vector data
--   Geographiclib (1.50) library for calculating geodetic distances and
-    areas
--   NetCDF (1.5.5) library for reading and writing NetCDF files
+- Numpy (1.19.4)
+  - library for very fast raster calculations
+- SciPy (1.5.3) 
+  - library with additional scientific (raster) algorithms
+- Pandas (1.1.4)
+  - library for data analysis
+- GDAL/OGR (3.1.4)
+  - library for accessing vector and raster data, and geospatial algorithms
+- Shapely (1.7.1)
+  - library for dealing with vector data
+- Geographiclib (1.50)
+  - library for calculating geodetic distances and areas
+- NetCDF (1.5.5)
+  - library for reading and writing NetCDF files
 
 In addition GRASS GIS (version 7.8) is used for raster algorithms which
 are not available in the Python libraries.
@@ -36,26 +41,27 @@ software.
 
 This installation guide uses the following text style convention:
 
-\<plain text>
+&nbsp;&nbsp;\<plain text>
 
-\<command prompt commands>
+```bash
+<command prompt commands>
+```
+```text
+<command responses>
+```
 
-*\<command responses>*
-
-Install Anaconda3
-
+## Install Anaconda3
 To get Anaconda3 select the preferred version and download the setup
 file from *https://www.anaconda.com*.
 
 Run the setup file, for instance:
-
 Anaconda3-2020.07-Windows-x86_64.exe
 
 During installation select or type:
 
-All Users
+> All Users
 
-C:\\Anaconda3
+> C:\\Anaconda3
 
 Add Anaconda3 to the system PATH env. var. OFF
 

@@ -5,7 +5,9 @@ run by the command *globio4.*
 
 In Windows open a command window and type the following command:
 
+```bash
 globio4
+```
 
 You should see a message like this (date and versions may differ):
 

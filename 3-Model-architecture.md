@@ -63,37 +63,17 @@ parameters is saved in the output directory.
 
 # The model
 
-## Terrestrial module
+## Modules
 
-In GLOBIO 4.0 the terrestrial module is implemented. Future plans
-include extending GLOBIO with aquatic and environmental modules.
-
-The terrestrial module consists of 6 impact modules each quantified in
-terms of the mean species abundance (MSA). The impact modules are:
-
--   impact of eradication or modification of natural habitat through
-    land-use;
--   impact of an increase in global mean temperature induced by climate
-    change;
--   impact of eutrophication induced by atmospheric nitrogen deposition;
--   impact of the disturbance of natural habitat through the proximity
-    of infrastructure;
--   impact of the fragmentation of natural habitat by both land-use and
-    infrastructure;
--   impact of human encroachment, facilitated through access provided by
-    land-use.
-
-A combined impact effect on biodiversity is computed by multiplying the
-MSA values of the individual impacts. In this calculation it is assumed
-that the direct land-use impacts of agriculture and urban areas take
-precedence over all other impacts.
+In GLOBIO 4 several modules are implemented: terrestrial, aquatic and land-use allocation. Future plans
+include extending GLOBIO with environmental modules.
 
 ## Scale and resolution
 
-In GLOBIO 4.0 the impact is calculated raster based and on global scale,
+In GLOBIO 4 the impact is calculated raster based and on global scale,
 although calculating on regional scale is possible too.
 
-In GLOBIO 4.0 calculations are done separately for each impact module.
+In GLOBIO 4 calculations are done separately for each impact module.
 The resolution (i.e. cellsize) which is used for a module calculation is
 determined by taking the smallest cellsize of the input rasters. For the
 final result all other rasters are resampled to this resolution.
@@ -106,29 +86,3 @@ this resolution.
 
 From version 4.0.5 pre-processing modules are included and can be run
 from the framework. Conceptually they are not part of the model.
-
-# Known issues
-
-## Bug in the Numpy library
-
-When a run has finished executing an error message may appear due to a
-bug in the Python Numpy library:
-
-![](Pictures/10000000000001FB000000F57ABC70F18E218F14.png){width="10.901cm"
-height="5.269cm"}
-
-Probably there is a memory problem (null pointer). The raster analysis
-was done correctly and this bug has no effect on the GLOBIO results.
-
-On internet many more users had the same problem. Hopefully the bug is
-resolved in the next release of OSGeo4W.
-
-To prevent this error message dialog to be shown a Windows registry
-setting can be modified. To do this run the file
-*WindowsErrorReportingOff.bat* located in the GLOBIO *Tools* directory.
-
-Caution! Use this setting only *temporary* because it affects ALL
-Windows error messages dialogs!
-
-To reset the Windows registry setting run the file
-*WindowsErrorReportingOn.bat* located in the same directory.

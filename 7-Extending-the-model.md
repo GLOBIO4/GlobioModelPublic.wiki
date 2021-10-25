@@ -6,39 +6,24 @@ be done.
 
 After installing GLOBIO 4 the main directory contains the following sub
 directories:
-
-\\ Main GLOBIO directory.
-
-\\Calculations The GLOBIO calculations.
-
-\\Common Common Python modules.
-
-\\Config Configurations files.
-
-\\Core Core Python modules.
-
-\\LanduseAllocation Discrete land-use allocation modules.
-
-\\Preprocessing Pre-processing modules.
-
-\\Scripts Scripts examples.
-
-\\Suitability Suitability modules.
-
-\\Test For testing.
-
-\\Calculations Test calculations.
-
-\\Core Core Python testing modules.
-
-\\TestInfo Test run info.
-
-\\TestScripts Test scripts.
-
-\\Tools Extra tools.
-
-\\Workers Multiprocessing modules.
-
+```
+  \                    Main GLOBIO directory.
+  \Calculations        The GLOBIO calculations.
+  \Common              Common Python modules.
+  \Config              Configurations files.
+  \Core                Core Python modules.
+  \LanduseAllocation   Discrete land-use allocation modules.
+  \Preprocessing       Pre-processing modules.
+  \Scripts             Scripts examples.
+  \Suitability         Suitability modules.
+  \Test                For testing.    
+    \Calculations      Test calculations.
+    \Core              Core Python testing modules.
+    \TestInfo          Test run info.
+    \TestScripts       Test scripts.
+  \Tools               Extra tools.
+  \Workers             Multiprocessing modules.
+```
 In several directories a file \_\_init\_\_.py exists. In Eclipse/PyDev
 this file indicates the directory is a Python package.
 
@@ -47,34 +32,46 @@ this file indicates the directory is a Python package.
 The GLOBIO main directory contains the command file to run GLOBIO 4. The
 following file is present:
 
+```bash
 globio4.bat
+```
 
 The Windows bat-file to run GLOBIO 4.
 
+```bash
 globio4.sh
+```
 
 The Linux shell-file to run GLOBIO 4.
 
+```bash
 run.bat
+```
 
 The Windows bat-file to run a python script.
 
+```bash
 run.sh
+```
 
 The Linux shell-file to run a python script.
 
+```bash
 run_arcgis.bat
+```
 
 The Windows bat-file to run a python script with arcpy.
 
 ## Directory -- Calculations
 
-The directory \\Calculations contains the GLOBIO\_ files with the GLOBIO
+The directory \\Calculations contains the GLOBIO_ files with the GLOBIO
 4 calculations. The following files are present:
 
+```
 GLOBIO_CalcAquaticAAPFD.py
 
 Calculates the Ammended Annual Proportional Flow Deviation..
+```
 
 GLOBIO_CalcAquaticFRHLU.py
 

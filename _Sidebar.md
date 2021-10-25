@@ -8,7 +8,7 @@
 - [Extending the model](Extending-the-model)
 - [Terrestrial module](Terrestrial-module)
 - [Aquatic module](Aquatic-module)
-- [Land-use Allocation module](Land--use-Allocation-module)
+- [Land Use Allocation module](Land-Use-Allocation-module)
 - [Installation](Installation)
 
 

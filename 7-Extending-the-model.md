@@ -62,7 +62,7 @@ run_arcgis.bat
 
 The Windows bat-file to run a python script with arcpy.
 
-## Directory -- Calculations
+## Directory - Calculations
 
 The directory \\Calculations contains the GLOBIO_ files with the GLOBIO
 4 calculations. The following files are present:
@@ -140,7 +140,7 @@ The directory \\Calculations contains the GLOBIO_ files with the GLOBIO
 For detailed information about the calculations see "GLOBIO 3.5 model
 description (summary), 4 December 2015".
 
-## Directory -- Common
+## Directory - Common
 
 The directory \\Common contains Python modules with general common used
 methods. The following files are present:
@@ -149,7 +149,7 @@ methods. The following files are present:
 - Utils.py
   - General utility methods.
 
-## Directory -- Config
+## Directory - Config
 
 The directory \\Config contains Python modules and GLOBIO scripts with
 configuration settings. The following Python modules are present:
@@ -176,7 +176,7 @@ The following GLOBIO configuration files are present:
 - LanduseAllocation.glo
   - Defines the land-use allocation module.
 
-## Directory -- Core
+## Directory - Core
 
 The directory \\Core contains the core Python modules. The following
 Python modules are present:
@@ -235,7 +235,7 @@ Python modules are present:
 - WorkerBase.py
   - A base class for multiprocessing calculations.
 
-## Directory -- LandAllocation
+## Directory - LandAllocation
 
 The directory \\LandAllocation contains additional Python modules used
 for the Discrete Land-use Allocation calculation. The following Python
@@ -245,7 +245,7 @@ modules are present:
 - LanduseType.py
   - A class for storing land-use type information.
 
-## Directory -- Preprocessing
+## Directory - Preprocessing
 
 The directory \\Preprocessing contains Python modules for creating input
 data for the Aquatic module. The following configuration files are
@@ -279,7 +279,7 @@ present:
 - GLOBIO_AquaticStreamflow30sec
   - Creates a 30sec raster with downscaled (pcr-globwb) streamflow discharge.
 
-## Directory -- Scripts
+## Directory - Scripts
 
 The directory \\Scripts contains some example GLOBIO run scripts. The
 following configuration files are present:
@@ -297,14 +297,14 @@ following configuration files are present:
 - Settlements.glo
   - Calculates the settlements land-use.
 
-## Directory -- Suitability
+## Directory - Suitability
 
 The directory \\Suitability contains additional Python modules used for
 calculate land-use suitability rasters.
 
 Several scripts which use ESRI ArcPy so an ArcGIS license is required.
 
-## Directory -- Workers
+## Directory - Workers
 
 The directory \\Workers contains Python modules which are mainly used by
 the pre-processing modules and implement WorkerBase derivatives for
@@ -327,11 +327,11 @@ are present:
 - RasterFunc.py
   - Miscellaneous multiprocessing raster functions.
 
-## Directory -- Test
+## Directory - Test
 
 The directory \\Test contains several files used during testing.
 
-## Directory -- Tools
+## Directory - Tools
 
 The directory \\Tools contains additional tools.
 
@@ -361,7 +361,7 @@ errors.
 For extending GLOBIO 4.0 and adding new calculations do the following
 steps.
 
-## Step 1 -- Create new GLOBIO_ file
+## Step 1 - Create new GLOBIO_ file
 
 Create a new file in the directory \\Calculations. The file name
 **must** start with "GLOBIO\_" in capital characters.
@@ -371,7 +371,7 @@ located, loaded and executed by using this name.
 
 To save much typing copy an existing calculation file and rename.
 
-## Step 2 -- Edit the contents of the file
+## Step 2 - Edit the contents of the file
 
 Open the file in an editor and add or modify the following items.
 
@@ -545,7 +545,7 @@ if __name__ == "__main__":
 And test the calculation by executing the Python file in for example
 PythonWin. PyScripter or Eclipse.
 
-## Step 3 -- Call the GLOBIO calculation in a run configuration file
+## Step 3 - Call the GLOBIO calculation in a run configuration file
 
 For example create a module which calls the GLOBIO calculation.
 

@@ -112,8 +112,8 @@ def awesome():
 awesome()
 ```
 ```bash
-rm tmp.txt
+$ rm tmp.txt
 ```
 ```shell
-rm tmp.txt
+# rm tmp.txt
 ```

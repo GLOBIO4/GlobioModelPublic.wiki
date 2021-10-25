@@ -1,4 +1,4 @@
-# Background
+# Introduction
 
 The GLOBIO model of PBL is designed to assess past, present and future
 human-induced changes in biodiversity at regional to global scales. From

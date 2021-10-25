@@ -85,7 +85,7 @@ when parsing and looking for configuration settings.
 
 Syntax:
 
-```bash
+```
 # This is comment.
 ```
 
@@ -126,13 +126,13 @@ All listed types are build-in and can not be modified by a user.
 To define a variable and set a value use the following syntax:
 
 Syntax:
-```bash
+```
 <type name> <var name> = <value>
 ```
 
 Examples:
 
-```bash
+```
 INTEGER BufferDistanceKM = 10
 FLOAT WeightFactor = 0.666666666666
 STRING FieldName = GP_RTP
@@ -212,20 +212,20 @@ The next overview shows which variable types can be assigned with a
 concatenated value and which types can be used in a concatenation.
 
 ```
-  Name         Can assignd by concatenation    Can used in concatenation
+  Name              Can assignd by concatenation    Can used in concatenation
   ----------------------------------------------------------------------
-  Obj          Yes                             No
-  Boolean      No                              No
-  Integer      No                              Yes
-  Float        No                              No
-  String       Yes                             Yes
-  CellSize     No                              No
-  Extent       No                              No
-  Dir          Yes                             Yes
-  File         Yes                             Yes
-  Raster       Yes                             Yes
-  RasterList   Yes                             Yes
-  Vector       Yes                             Yes
+  Obj               Yes                             No
+  Boolean           No                              No
+  Integer           No                              Yes
+  Float             No                              No
+  String            Yes                             Yes
+  CellSize          No                              No
+  Extent            No                              No
+  Dir               Yes                             Yes
+  File              Yes                             Yes
+  Raster            Yes                             Yes
+  RasterList        Yes                             Yes
+  Vector            Yes                             Yes
 ```
 
 # Using constants
@@ -254,9 +254,8 @@ The following constants are defined:
   wrld             Extent     [-180.0, -90.0, 180.0, 90.0]
   europe           Extent     [-25.0, 33.0, 45.0, 72.0]
   eu               Extent     [-25.0, 33.0, 45.0, 72.0]
+  nl               Extent     [3.0, 50.0, 8.0, 54.0]
 ```
-  nl               Extent     \[3.0, 50.0, 8.0, 54.0\]
-  ---------------- ---------- ---------------------------------
 
 You can use these constants as follows:
 ```
@@ -270,7 +269,6 @@ that model parameters can easily been set with standardized values.
 Every run with a resolution of 30 seconds uses the same cellsize.
 
 Remarks:
-
 -   No \$ sign is used for referencing a constant.
 -   Names of constants are case-sensitive.
 -   Names of constants can not be used in concatenation.
@@ -514,6 +512,7 @@ Syntax:
 
 ```
 GLOBIO_<name>(arguments)
+```
 
 In GLOBIO 4 the following calculations are available, among others:
 
@@ -551,7 +550,7 @@ To include a configuration file use the following syntax.
 Syntax:
 
 ```
-INCLUDE \<file>
+INCLUDE <file>
 ```
 
 For file names without a path the file will be searched in the same
@@ -591,7 +590,7 @@ Example:
 
 ```
 LIST INTEGER Year= 2000|2001
-    RUN_MODULE CalcLanduse($Year,\...)
+    RUN_MODULE CalcLanduse($Year,...)
 END_LIST
 ```
 
@@ -681,6 +680,7 @@ Writing G:\Data\out_v5\Settlements.tif...
 # Execution successfully ended.
 # Total execution time: 1 min 5 sec
 ================================================================================```
+```
 
 # Overwrite output
 

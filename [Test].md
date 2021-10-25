@@ -7,8 +7,10 @@ https://md2pdf.netlify.com/
 ```
 ## Links
 Dit zijn links:
-- [A home link](docs/Home.md)
-- 
+- [A docs/home link](docs/Home.md)
+- [A home link](Home.md)
+- [A wiki/home link](wiki/Home.md)
+
 ## Indents
 
 ```bash

@@ -205,25 +205,27 @@ name of the variable.
 
 Remarks:
 
--   Assigning variables recursive is not allowed. So <var name> =
-    $<var name> is not allowed.
+-   Assigning variables recursive is not allowed. So \<var name> =
+    $\<var name> is not allowed.
 
 The next overview shows which variable types can be assigned with a
 concatenated value and which types can be used in a concatenation.
 
 ```
-  Obj          Yes   No
-  Boolean      No    No
-  Integer      No    Yes
-  Float        No    No
-  String       Yes   Yes
-  CellSize     No    No
-  Extent       No    No
-  Dir          Yes   Yes
-  File         Yes   Yes
-  Raster       Yes   Yes
-  RasterList   Yes   Yes
-  Vector       Yes   Yes
+  Name         Can assignd by concatenation    Can used in concatenation
+  ----------------------------------------------------------------------
+  Obj          Yes                             No
+  Boolean      No                              No
+  Integer      No                              Yes
+  Float        No                              No
+  String       Yes                             Yes
+  CellSize     No                              No
+  Extent       No                              No
+  Dir          Yes                             Yes
+  File         Yes                             Yes
+  Raster       Yes                             Yes
+  RasterList   Yes                             Yes
+  Vector       Yes                             Yes
 ```
 
 # Using constants
@@ -236,6 +238,8 @@ value of a constant can not be changed by a user.
 The following constants are defined:
 
 ```
+  Name             Type       Python Value
+  -----------------------------------------------------------
   True             Boolean    True
   False            Boolean    False
   UserName         String     Windows username
@@ -255,12 +259,11 @@ The following constants are defined:
   ---------------- ---------- ---------------------------------
 
 You can use these constants as follows:
-
+```
 SaveTmpData = True
-
 EXTENT MapExtent = europe
-
 CELLSIZE MapCellSize = 30sec
+```
 
 The advantage of using constants for CellSize or Extent for example, is
 that model parameters can easily been set with standardized values.
@@ -274,9 +277,9 @@ Remarks:
 
 To list the actual predefined constants and their values, type the
 following command in a Windows command window:
-
+```bash
 globio4 -doc
-
+```
 # Using runs, scenarios and modules
 
 To define and execute a model run, a configuration file should contain
@@ -289,20 +292,20 @@ You can define a run as follows.
 
 Syntax:
 
-BEGIN_RUN \<name>()
-
-\...
-
+```
+BEGIN_RUN <name>()
+...
 END_RUN
+```
 
 You can execute a run as follows:
 
 Syntax:
-
-RUN \<name>()
+```
+RUN <name>()
+```
 
 Remarks:
-
 -   Every configuration file should contain at least one run block and
     one run command.
 -   In a run block no run commands can be executed.
@@ -315,28 +318,26 @@ To define scenario and module blocks use the following syntax:
 
 Syntax:
 
-BEGIN_SCENARIO \<name>(arguments)
-
-\...
-
+```
+BEGIN_SCENARIO <name>(arguments)
+...
 END_SCENARIO
 
-BEGIN_MODULE \<name>(arguments)
-
-\...
-
+BEGIN_MODULE <name>(arguments)
+...
 END_MODULE
+```
 
 To run a scenario or module use the following syntax:
 
 Syntax:
+```
+RUN_SCENARIO <name>(arguments)
 
-RUN_SCENARIO \<name>(arguments)
-
-RUN_MODULE \<name>(arguments)
+RUN_MODULE <name>(arguments)
+```
 
 Remarks:
-
 -   Run commands in a configuration file are executed in sequential
     order from top to down as listed in the file.
 
@@ -350,11 +351,11 @@ To specify arguments for scenarios and modules use the following syntax:
 
 Syntax:
 
-BEGIN_SCENARIO \<name>(IN \<type name> \<var name>, ..., OUT \<type
-name> \<var name>)
+```
+BEGIN_SCENARIO <name>(IN <type name> <var name>, ..., OUT <type name> <var name>)
 
-BEGIN\_ MODULE \<name>(IN \<type name> \<var name>, ..., OUT \<type
-name> \<var name>)
+BEGIN_MODULE <name>(IN <type name> <var name>, ..., OUT <type name> <var name>)
+```
 
 Arguments are defined in the same way as variables with a type and a
 name. Additional the keyword IN or OUT must be used to specify if the
@@ -369,17 +370,17 @@ output arguments.
 
 Example:
 
+```
 BEGIN_MODULE Convert(IN FILE Csv,OUT FILE Txt)
-
-\...
-
+...
 END_MODULE
 
-FILE CsvFile = C:\\Temp\\Lookup\\NaturalLanduse.csv
+FILE CsvFile = C:\Temp\Lookup\NaturalLanduse.csv
 
-FILE TxtFile = C:\\Temp\\Out_v2\\NaturalLanduse.txt
+FILE TxtFile = C:\Temp\Out_v2\NaturalLanduse.txt
 
-RUN_MODULE Convert(\$CsvFile,\$TxtFile)
+RUN_MODULE Convert($CsvFile,$TxtFile)
+```
 
 # Using optional arguments
 
@@ -388,7 +389,9 @@ declare an optional variable use the value NONE.
 
 Example:
 
+```
 FILE OutRegionAreasFileName = NONE
+```
 
 # Global vs local variables
 
@@ -403,13 +406,13 @@ SCENARIO or MODULE block.
 
 Example:
 
-RASTER Landuse = \$InDir;\\tif\\glc2000.tif
+```
+RASTER Landuse = $InDir;\tif\glc2000.tif
 
 BEGIN_RUN Calculations2016()
-
-\...
-
+...
 END_RUN
+```
 
 You can use the Landuse variable in any run, scenario of module block in
 your configuration.
@@ -420,27 +423,19 @@ is defined. Using it in an other block will result in an error.
 
 Example:
 
+```
 BEGIN_SCENARIO Scenario2016()
-
-RASTER Landuse = \$InDir;\\tif\\glc2000.tif
-
-...
-
-RUN_MODULE CalcLanduseMSA(\$LandUse,...)
-
-\...
-
+    RASTER Landuse = $InDir;\tif\glc2000.tif
+    ...
+    RUN_MODULE CalcLanduseMSA($LandUse,...)
+    ...
 END_SCENARIO
-
 BEGIN_SCENARIO Scenario2017()
-
-\...
-
-RUN_MODULE CalcLanduseMSA(\$LandUse,...)
-
-\...
-
+    ...
+    RUN_MODULE CalcLanduseMSA($LandUse,...)
+    ...
 END_SCENARIO
+```
 
 In this example the variable Landuse is a local variable of Scenario2016
 and can only be used inside this block. The use of the variable Landuse
@@ -452,37 +447,25 @@ with caution.
 
 Example:
 
+```
 FLOAT BufferDistanceKM = 10
-
 BEGIN_RUN Calculations2016()
-
-RUN_SCENARIO Scenario2016()
-
-RUN_SCENARIO Scenario2017()
-
+    RUN_SCENARIO Scenario2016()
+    RUN_SCENARIO Scenario2017()
 END_RUN
 
 BEGIN_SCENARIO Scenario2016()
-
-BufferDistanceKM = 15
-
-...
-
-RUN_MODULE CalcHumanEncroachment(\$BufferDistanceKM,...)
-
-\...
-
+    BufferDistanceKM = 15
+    ...
+    RUN_MODULE CalcHumanEncroachment($BufferDistanceKM,...)
+    ...
 END_SCENARIO
-
 BEGIN_SCENARIO Scenario2017()
-
-\...
-
-RUN_MODULE CalcHumanEncroachment(\$BufferDistanceKM,...)
-
-\...
-
+    ...
+    RUN_MODULE CalcHumanEncroachment($BufferDistanceKM,...)
+    ...
 END_SCENARIO
+```
 
 The variable BufferDistanceKM is defined globally and initialized with
 the value 10. Inside the Scenario2016 block the value is changed and the
@@ -494,37 +477,24 @@ and arguments.
 
 Example:
 
+```
 BEGIN_RUN Calculations2016()
-
-FLOAT BufferDistanceKM = 10
-
-RUN_SCENARIO Scenario2016(\$BufferDistanceKM,...)
-
-RUN_SCENARIO Scenario2017(\$BufferDistanceKM,...)
-
+    FLOAT BufferDistanceKM = 10
+    RUN_SCENARIO Scenario2016($BufferDistanceKM,...)
+    RUN_SCENARIO Scenario2017($BufferDistanceKM,...)
 END_RUN
-
 BEGIN_SCENARIO Scenario2016(IN FLOAT BufferDistanceKM)
-
-BufferDistanceKM = 15
-
-...
-
-RUN_MODULE CalcHumanEncroachment(\$BufferDistanceKM,...)
-
-\...
-
+    BufferDistanceKM = 15
+    ...
+    RUN_MODULE CalcHumanEncroachment($BufferDistanceKM,...)
+    ...
 END_SCENARIO
-
 BEGIN_SCENARIO Scenario2017(IN FLOAT BufferDistanceKM)
-
-\...
-
-RUN_MODULE CalcHumanEncroachment(\$BufferDistanceKM,...)
-
-\...
-
+    ...
+    RUN_MODULE CalcHumanEncroachment($BufferDistanceKM,...)
+    ...
 END_SCENARIO
+```
 
 In this example Scenario2016 is executed with a buffer distance of 15
 and Scenario2017 with a buffer distance of 10.
@@ -542,40 +512,33 @@ To run a calculation use the following syntax:
 
 Syntax:
 
-GLOBIO\_\<name>(arguments)
+```
+GLOBIO_<name>(arguments)
 
-In GLOBIO 4.0 the following calculations are available:
+In GLOBIO 4 the following calculations are available, among others:
 
+```
 GLOBIO_CalcClimateChangeMSA
-
 GLOBIO_CalcDiscreteLanduseAllocation
-
 GLOBIO_CalcDominantLanduse
-
 GLOBIO_CalcHumanEncroachmentMSA
-
 GLOBIO_CalcInfraDisturbanceMSA
-
 GLOBIO_CalcInfraFragmentationMSA
-
 GLOBIO_CalcLanduseBiomesMSA
-
 GLOBIO_CalcLanduseMSA
-
 GLOBIO_CalcNDepositionMSA
-
 GLOBIO_CalcNaturalLanduse
-
 GLOBIO_CalcSettlements
-
 GLOBIO_CalcTerrestrialMSA
-
 GLOBIO_CompareRasters
+```
 
 To list the actual calculations available and their arguments open in
 Windows a command window and type the following command:
 
+```bash
 globio4 -doc
+```
 
 # Include configuration scripts
 
@@ -587,7 +550,9 @@ To include a configuration file use the following syntax.
 
 Syntax:
 
+```
 INCLUDE \<file>
+```
 
 For file names without a path the file will be searched in the same
 directory as the current file. If no file is found the file will be
@@ -595,15 +560,13 @@ searched in the GLOBIO 4 config directory. For files in other
 directories absolute and relative paths can be used.
 
 Examples:
-
+```
 INCLUDE Modules_inc.glo
-
 INCLUDE ../Include/Modules_inc.glo
-
-INCLUDE C:\\MyHome\\Globio4\\Includes\\Modules_inc.glo
+INCLUDE C:\MyHome\Globio4\Includes\Modules_inc.glo
+```
 
 Remarks:
-
 -   Defining global variables in included configuration files is not
     allowed.
 -   The INCLUDE keyword can not be used inside RUN, SCENARIO and MODULE
@@ -618,20 +581,19 @@ a variable and execute the enclosing list block for each value.
 For defining lists use the following syntax:
 
 Syntax:
-
-LIST \<type name> \<var name> = \<value1>\|\<value2>\|\<value3\|..
-
-\...
-
+```
+LIST <type name> <var name> = <value1>|<value2>|<value3>|...
+...
 END_LIST
+```
 
 Example:
 
-LIST INTEGER Year= 2000\|2001
-
-RUN_MODULE CalcLanduse(\$Year,\...)
-
+```
+LIST INTEGER Year= 2000|2001
+    RUN_MODULE CalcLanduse($Year,\...)
 END_LIST
+```
 
 The variable YEAR is assigned subsequently to the values 2000 and 2001
 and for each value the module CalcLanduse is executed.
@@ -639,25 +601,18 @@ and for each value the module CalcLanduse is executed.
 Lists can also be nested.
 
 Example:
-
+```
 BEGIN_SCENARIO Scenario3()
-
-DIR TestDir = C:\\Test\\
-
-LIST INTEGER Year = 2000\|2001
-
-LIST FILE Landuse= landuseA\|landuseB
-
-RUN_MODULE CalcNDep(\$TestDir,\$Landuse,\$Year)
-
-END_LIST
-
-END_LIST
-
+    DIR TestDir = C:\Test\
+    LIST INTEGER Year = 2000|2001
+        LIST FILE Landuse= landuseA|landuseB
+            RUN_MODULE CalcNDep($TestDir,$Landuse,$Year)
+        END_LIST
+    END_LIST
 END_SCENARIO
+```
 
 Remarks:
-
 -   Lists can only be used inside RUN, SCENARIO and MODULE blocks.
 
 # Special function: MSG
@@ -666,16 +621,16 @@ To show your own messages during a model run you can use the MSG
 function.
 
 Syntax:
-
-MSG(\<text>)
-
-MSG(\<var name>)
+```
+MSG(<text>)
+MSG(<var name>)
+```
 
 Examples:
-
+```
 MSG(This scenario is a special variant of scenario 2016.)
-
-MSG(Using landuse: \$Landuse)
+MSG(Using landuse: $Landuse)
+```
 
 # Logging
 
@@ -685,95 +640,78 @@ includes the name of the executed modules, their arguments and start
 time and duration of the run.
 
 The logfile is saved in the output directory, which is the value of
-variable OutDir, in a file with the name "\_globio4.log".
+variable OutDir, in a file with the name "_globio4.log".
 
 It is possible to disable logging to a file by adding the following line
 to your configuration file.
 
+```
 LogToFile = False
+```
 
 The next example shows the logging information of a run.
-
+```
 ================================================================================
-
-\@ GLOBIO 4.0, apr 2016 (Framework 1.0)
-
-\@
-
-\@ Execution start: 20160408 12:17:43
-
+# GLOBIO 4.0, apr 2016                                           (Framework 1.0)
+#
+# Execution start: 20160408 12:17:43
 ================================================================================
-
 Loading file Settlements.glo
+Loading file P:\Project\Globio4\Config\Globio_Modules.glo
 
-Loading file P:\\Project\\Globio4\\Config\\Globio_Modules.glo
-
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-\- Running GLOBIO_CalcSettlements
-
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
+--------------------------------------------------------------------------------
+- Running GLOBIO_CalcSettlements
+--------------------------------------------------------------------------------
 Arguments:
-
-\[-180.0, -90.0, 180.0, 90.0\]
-
-P:\\Project\\Globio4\\data\\pbl\\tif\\glc2000.tif
-
-P:\\Project\\Globio4\\data\\Lookup\\Settlements.csv
-
-G:\\Data\\out_v5\\Settlements.tif
-
-Starting run\...
-
+  [-180.0, -90.0, 180.0, 90.0]
+  P:\Project\Globio4\data\pbl\tif\glc2000.tif
+  P:\Project\Globio4\data\Lookup\Settlements.csv
+  G:\Data\out_v5\Settlements.tif
+Starting run...
 Using cellsize: 0.00833333333333
-
-Reading landuse raster\...
-
-Reading lookup\...
-
-Reclassing\...
-
-Writing G:\\Data\\out_v5\\Settlements.tif\...
-
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-\- Execution time: 1 min 5 sec
-
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+Reading landuse raster...
+Reading lookup...
+Reclassing...
+Writing G:\Data\out_v5\Settlements.tif...
+--------------------------------------------------------------------------------
+- Execution time: 1 min 5 sec
+--------------------------------------------------------------------------------
 
 ================================================================================
-
-\@ Execution successfully ended.
-
-\@ Total execution time: 1 min 5 sec
-
-================================================================================
+# Execution successfully ended.
+# Total execution time: 1 min 5 sec
+================================================================================```
 
 # Overwrite output
 
 Existing output datasets can be overwritten by adding the following line
 to your configuration file.
 
+```
 OverwriteOutput = True
+```
 
-[]{@anchor-45}By default existing output is not overwritten.
+By default existing output is not overwritten.
 
 # Creating the output directory
 
 Automatically create the full paths for output datasets by adding the
 following line to your configuration file.
 
+```
 CreateOutDir = True
+```
 
-[]{@anchor-47}By default non-existing output paths are not created.
+By default non-existing output paths are not created.
 
 # Number of cores
 
 The number of cores used for parallel calculations can be set by adding
 the following line to your configuration file.
 
-NumberOfCores = \<value>
+```
+NumberOfCores = <value>
+```
 
 With:
 
@@ -788,7 +726,9 @@ By default all number of available cores will be used.
 
 Example:
 
+```
 NumberOfCores = -1
+```
 
 In this example all available cores will be used during the execution of
 the script except one for system/administrative processes.
@@ -800,7 +740,9 @@ default these datasets are not saved to disk. It is possible to save
 these datasets to disk by adding the following line to your
 configuration file.
 
+```
 SaveTmpData = True
+```
 
 You can use those temporary files to check your data and the
 calculations.
@@ -812,22 +754,25 @@ will be done. During these checks error messages can be shown. An error
 message consists of an error description, the name of the file in which
 the error occurred, and a line number in that file.
 
-Error: \<error description> - \<script filename>:\<line number>
+```
+    Error: <error description> - <script filename>:<line number>
+```
 
 Example:
 
+```
 Error: Invalid number of arguments in call. - Run_All.glo:79
+```
 
 # Styling guidelines
 
 When making a configuration file the following styling guidelines can be
 used to write your run definitions.
-
 -   comment your scripts;
 -   write names of types in uppercase: for example INTEGER;
 -   write begin, end and run keywords in uppercase: for example
     BEGIN_MODULE, END_MODULE, RUN_MODULE;
 -   write the keywords IN and OUT in uppercase;
 -   in arguments define IN arguments first, then OUT arguments;
--   use @\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- lines to mark
+-   use #------------------------- lines to mark
     the start of a begin-block;

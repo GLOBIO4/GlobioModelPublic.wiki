@@ -86,7 +86,7 @@ added:
 -   The module to calculate the MSA by Human Encroachment is modified.
     Now a new formula is used to calculate the MSA.
 
-## Version 4.0.10 (september 2017)
+# Version 4.0.10 (september 2017)
 
 In this version the following modifications are made and features are
 added:

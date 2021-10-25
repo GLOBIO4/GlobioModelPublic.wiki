@@ -18,16 +18,10 @@ height="6.265cm"}
 
 When running the command *globio4* the following options and arguments
 can be used:
-
--help shows the help message
-
--doc gives an overview of the defined constants and global variables and
-their values, and the available impact calculations
-
--debug shows additional debug information during a run, this option
-overrides settings in the configuration file
-
--version shows the build version
-
-file the configuration file (.glo) with the run parameters
-
+```
+  -help      shows the help message
+  -doc       gives an overview of the defined constants and global variables and their values, and the available impact calculations
+  -debug     shows additional debug information during a run, this option overrides settings in the configuration file
+  -version   shows the build version
+  file       the configuration file (.glo) with the run parameters
+```

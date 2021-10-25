@@ -8,11 +8,11 @@ https://md2pdf.netlify.com/
 ## Links
 Dit zijn links:
 - ~~[A docs/home link](docs/Home.md)~~
-- [A home link](Home.md)
-- [A wiki/home link](wiki/Introduction)
-- [A wiki/The Model link](wiki/The%3AModel)
+- ~~[A home link](Home.md)~~
+- ~~[A wiki/home link](wiki/Introduction)~~
+- ~~[A wiki/The Model link](wiki/The%3AModel)~~
 - [En nog een test](https://github.com/GLOBIO4/GlobioModelPublic/wiki/%5BEn-nog-een-test%5D)
-- [En nog een test 2](wiki/%5BEn-nog-een-test%5D)
+- ~~[En nog een test 2](wiki/%5BEn-nog-een-test%5D)~~
 
 
 ## Indents

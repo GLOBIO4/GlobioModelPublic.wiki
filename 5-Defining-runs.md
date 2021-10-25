@@ -18,28 +18,24 @@ need knowledge of Python to make configuration files.
 
 An example of a simple configuration file is:
 
-\@ Set output directory.
-
+```bash
+# Set output directory.
 Outdir = C:\\Temp\\Globio4\\out_v1
 
-\@ Set input raster.
-
+# Set input raster.
 RASTER Landuse = \$InDir;\\tif\\glc2000.tif
 
-\@ Set input lookup csv file.
-
+# Set input lookup csv file.
 FILE SettlementsLookup = \$LookupDir;\\Settlements.csv
 
-\@ Set input/output raster.
-
+# Set input/output raster.
 RASTER Settlements = \$OutDir;\\Settlements.tif
 
-\@ Include the base modules.
+# Include the base modules.
 
 INCLUDE Globio_Modules.glo
 
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
+#-------------------------------------------------------------------------------
 BEGIN_RUN Calculations()
 
 RUN_MODULE
@@ -47,20 +43,21 @@ Settlements(\$Extent,\$Landuse,\$SettlementsLookup,\$Settlements)
 
 END_RUN
 
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
+#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 RUN Calculations()
-
+```
 To start a model run, type the following command in a Windows command
 window:
 
-globio4 \<filename>
-
+```bash
+globio4 <filename>
+```
 For example:
 
+```bash
 globio4 settlements_2016.glo
+```
 
 # The master configuration file
 
@@ -88,7 +85,9 @@ when parsing and looking for configuration settings.
 
 Syntax:
 
-\@ This is comment.
+```bash
+# This is comment.
+```
 
 # Using types and variables
 

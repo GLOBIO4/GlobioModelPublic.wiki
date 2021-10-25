@@ -9,7 +9,8 @@ https://md2pdf.netlify.com/
 Dit zijn links:
 - ~~[A docs/home link](docs/Home.md)~~
 - [A home link](Home.md)
-- ~~[A wiki/home link](wiki/Home.md)~~
+- [A wiki/home link](wiki/Introduction)
+- [A wiki/The Model link](wiki/The%3Model)
 
 ## Indents
 

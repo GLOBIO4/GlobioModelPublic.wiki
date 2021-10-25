@@ -5,7 +5,10 @@ https://md2pdf.netlify.com/
 - Online? Upload resume.md to stranger server?
 + Try Offline Web App!
 ```
-
+## Links
+Dit zijn links:
+- [A home link](docs/Home.md)
+- 
 ## Indents
 
 ```bash

@@ -1,6 +1,4 @@
-Welcome to the GlobioModelPublic wiki!
-
-# []{#anchor-1}Background
+# Background
 
 The GLOBIO model of PBL is designed to assess past, present and future
 human-induced changes in biodiversity at regional to global scales. From
@@ -27,7 +25,7 @@ from different scenario settings. Large parts of the pre-processing and
 post-processing of the input and output data needed to be done
 file-by-file, which was time consuming and cumbersome.
 
-## []{#anchor-2}Objectives
+# Objectives
 
 The following specific objectives are defined for the programming of
 GLOBIO 4.0:

@@ -191,8 +191,7 @@ Syntax:
 
 <type name> <var newname> = $<var name1>;<text>$<var name2>
 
-<var newname> = $<var name1>;<text>$<var name2>;<text>$<var
-name3>
+<var newname> = $<var name1>;<text>$<var name2>;<text>$<var name3>
 ```
 Examples:
 ```

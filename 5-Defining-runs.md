@@ -20,16 +20,16 @@ An example of a simple configuration file is:
 
 ```bash
 # Set output directory.
-Outdir = C:\\Temp\\Globio4\\out_v1
+Outdir = C:\Temp\Globio4\out_v1
 
 # Set input raster.
-RASTER Landuse = \$InDir;\\tif\\glc2000.tif
+RASTER Landuse = $InDir;\tif\glc2000.tif
 
 # Set input lookup csv file.
-FILE SettlementsLookup = \$LookupDir;\\Settlements.csv
+FILE SettlementsLookup = $LookupDir;\Settlements.csv
 
 # Set input/output raster.
-RASTER Settlements = \$OutDir;\\Settlements.tif
+RASTER Settlements = $OutDir;\Settlements.tif
 
 # Include the base modules.
 
@@ -39,7 +39,7 @@ INCLUDE Globio_Modules.glo
 BEGIN_RUN Calculations()
 
 RUN_MODULE
-Settlements(\$Extent,\$Landuse,\$SettlementsLookup,\$Settlements)
+Settlements($Extent,$Landuse,$SettlementsLookup,$Settlements)
 
 END_RUN
 
@@ -63,7 +63,7 @@ globio4 settlements_2016.glo
 
 GLOBIO 4 uses a master configuration file to define the predefined base
 impact modules and commonly used variables. This master configuration
-files resides in the directory \\Config in the main directory and is
+files resides in the directory \Config in the main directory and is
 named: *Globio_Config.glo*.
 
 The master configuration file is maintained by the GLOBIO 4
@@ -79,7 +79,7 @@ default file *Globio_Config.glo* is used.
 
 # Comments in configuration scripts
 
-To add your own comment in a configuration file start a line with a @.
+To add your own comment in a configuration file start a line with a #.
 All text on that line will be regarded as comment and will be ignored
 when parsing and looking for configuration settings.
 
@@ -95,35 +95,25 @@ To set model parameters in a configuration file variables can be used.
 Examples of variables are: InDir, OutDir, CellSize, SettlementsLookup.
 
 Every variable has a type and the available types are:
-
-Obj For internal use;
-
-Boolean True or False;
-
-Integer Positive or negative whole numbers with no decimal point;
-
-Float Positive or negative numbers with a decimal point;
-
-String Text string;
-
-CellSize Cellsize for rasters;
-
-Extent Regional extent represented as a list of minx, miny, maxx and
-maxy coordinates in decimal degrees separated by ",". For example:
-3.0,50.0,8.0,54.0;
-
-Dir A directory;
-
-File A File;
-
-Raster A raster dataset. Valid raster types are: ESRI Grid (read only)
-and TIF (read/write);
-
-RasterList A list of raster datasets, separated by a "\|". Valid raster
-types are: ESRI Grid (read only) and TIF (read/write);
-
-Vector A vector dataset. Valid vector types are: FileGeodatabase (read
-only) and Shapefile (read/write).
+```
+  Obj          For internal use;
+  Boolean      True or False;
+  Integer      Positive or negative whole numbers with no decimal point;
+  Float        Positive or negative numbers with a decimal point;
+  String       Text string;
+  CellSize     Cellsize for rasters;
+  Extent       Regional extent represented as a list of minx, miny, maxx and
+               maxy coordinates in decimal degrees separated by ",". For example:
+                 3.0,50.0,8.0,54.0;
+  Dir          A directory;
+  File         A File;
+  Raster       A raster dataset. Valid raster types are: ESRI Grid (read only)
+               and TIF (read/write);
+  RasterList   A list of raster datasets, separated by a "|". Valid raster
+               types are: ESRI Grid (read only) and TIF (read/write);
+  Vector       A vector dataset. Valid vector types are: FileGeodatabase (read
+               only) and Shapefile (read/write).
+```
 
 By assigning a type to a variable (or model parameter) values of
 variables can be checked for validity. For example when a module has an
@@ -136,22 +126,20 @@ All listed types are build-in and can not be modified by a user.
 To define a variable and set a value use the following syntax:
 
 Syntax:
-
-\<type name> \<var name> = \<value>
+```bash
+<type name> <var name> = <value>
+```
 
 Examples:
 
+```bash
 INTEGER BufferDistanceKM = 10
-
 FLOAT WeightFactor = 0.666666666666
-
 STRING FieldName = GP_RTP
-
-DIR BaseDir = G:\\Data\\
-
-FILE SettlementsLookup = G:\\Data\\Input\\Settlements.csv
-
-RASTER NaturalLanduse = T:\\Temp\\out_v3\\NaturalLanduse.tif
+DIR BaseDir = G:\Data\
+FILE SettlementsLookup = G:\Data\Input\Settlements.csv
+RASTER NaturalLanduse = T:\Temp\out_v3\NaturalLanduse.tif
+```
 
 Remarks:
 
@@ -165,29 +153,29 @@ Values of previously defined variables can be changed. Just assign a new
 value.
 
 Syntax:
-
-\<var name> = \<value>
-
+```
+<var name> = <value>
+```
 Examples:
-
+```
 BufferDistanceKM = 50
-
+```
 # Using variables and variable concatenation
 
 To use defined variables use the following syntax:
 
 Syntax:
+```
+<type name> <var name2> = $<var name1>
 
-\<type name> \<var name2> = \$\<var name1>
-
-\<var name2> = \$\<var name1>
-
+<var name2> = $<var name1>
+```
 Examples:
+```
+INTEGER DistanceKM = $BufferDistanceKM
 
-INTEGER DistanceKM = \$BufferDistanceKM
-
-DIR TmpDir = \$OutDir
-
+DIR TmpDir = $OutDir
+```
 Be aware type checks will be done. So you can not assign an INTEGER
 variable to a FLOAT variable or a DIR variable to a FILE variable.
 
@@ -196,35 +184,35 @@ combined with text and assigned to an other variable. Also two or more
 variable values can be combined, even with text.
 
 Syntax:
+```
+<type name> <var newname> = $<var name1>;<text>
 
-\<type name> \<var newname> = \$\<var name1>;\<text>
+<type name> <var newname> = $<var name1>;$<var name2>
 
-\<type name> \<var newname> = \$\<var name1>;\$\<var name2>
+<type name> <var newname> = $<var name1>;<text>$<var name2>
 
-\<type name> \<var newname> = \$\<var name1>;\<text>\$\<var name2>
-
-\<var newname> = \$\<var name1>;\<text>\$\<var name2>;\<text>\$\<var
+<var newname> = $<var name1>;<text>$<var name2>;<text>$<var
 name3>
-
+```
 Examples:
+```
+DIR InDir = $BaseInDir;\pbl
 
-DIR InDir = \$BaseInDir;\\pbl
-
-FILE SettlementsLookup = \$LookupDir;\\Settlements.csv
-
-To reference an existing variable add a "\$" to the variable name. When
+FILE SettlementsLookup = $LookupDir;\Settlements.csv
+```
+To reference an existing variable add a "$" to the variable name. When
 something succeeds the variable name use a ";" to mark the end of the
 name of the variable.
 
 Remarks:
 
--   Assigning variables recursive is not allowed. So \<var name> =
-    \$\<var name> is not allowed.
+-   Assigning variables recursive is not allowed. So <var name> =
+    $<var name> is not allowed.
 
 The next overview shows which variable types can be assigned with a
 concatenated value and which types can be used in a concatenation.
 
-  ------------ ----- -----
+```
   Obj          Yes   No
   Boolean      No    No
   Integer      No    Yes
@@ -237,7 +225,7 @@ concatenated value and which types can be used in a concatenation.
   Raster       Yes   Yes
   RasterList   Yes   Yes
   Vector       Yes   Yes
-  ------------ ----- -----
+```
 
 # Using constants
 
@@ -248,7 +236,7 @@ value of a constant can not be changed by a user.
 
 The following constants are defined:
 
-  ---------------- ---------- ---------------------------------
+```
   True             Boolean    True
   False            Boolean    False
   UserName         String     Windows username
@@ -258,11 +246,12 @@ The following constants are defined:
   5min             CellSize   0.0833333333333
   30sec            CellSize   0.00833333333333
   10sec            CellSize   0.00277777777778
-  ValidCellSizes   String     1deg\|30min\|5min\|30sec\|10sec
-  world            Extent     \[-180.0, -90.0, 180.0, 90.0\]
-  wrld             Extent     \[-180.0, -90.0, 180.0, 90.0\]
-  europe           Extent     \[-25.0, 33.0, 45.0, 72.0\]
-  eu               Extent     \[-25.0, 33.0, 45.0, 72.0\]
+  ValidCellSizes   String     1deg|30min|5min|30sec|10sec
+  world            Extent     [-180.0, -90.0, 180.0, 90.0]
+  wrld             Extent     [-180.0, -90.0, 180.0, 90.0]
+  europe           Extent     [-25.0, 33.0, 45.0, 72.0]
+  eu               Extent     [-25.0, 33.0, 45.0, 72.0]
+```
   nl               Extent     \[3.0, 50.0, 8.0, 54.0\]
   ---------------- ---------- ---------------------------------
 

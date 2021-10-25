@@ -6,6 +6,43 @@ https://md2pdf.netlify.com/
 + Try Offline Web App!
 ```
 
+## Indents
+
+```bash
+  Type                                     Description
+  River fractions                          Raster with river fractions.
+```
+
+```
+  Type                                     Description
+  River fractions                          Raster with river fractions.
+    Type                                     Description
+    River fractions                          Raster with river fractions.
+```
+
+## Tables
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+| | |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  |  |
+
+| Left-aligned | Center-aligned | Right-aligned |
+| :---         |     :---:      |          ---: |
+| git status   | git status     | git status    |
+| git diff     | git diff       | git diff      |
+
 ## How to use md2pdf?
 1. Click button choose `.md` file.
 2. Edit in editor (left panel).

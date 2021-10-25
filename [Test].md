@@ -5,6 +5,21 @@ https://md2pdf.netlify.com/
 - Online? Upload resume.md to stranger server?
 + Try Offline Web App!
 ```
+## Text color (WERKT NIET)
+<font color="green"> Some green text </font>
+<font color="rgb(255,0,0)"> Some red text </font>
+
+- ![#f03c15](https://via.placeholder.com/15/f03c15/000000?text=+) `#f03c15`
+- ![#c5f015](https://via.placeholder.com/15/c5f015/000000?text=+) `#c5f015`
+- ![#1589F0](https://via.placeholder.com/15/1589F0/000000?text=+) `#1589F0`
+
+- ![#1589F0](https://placehold.it/150/ffffff/ff0000?text=hello) `#1589F0`
+- ![#c5f015](https://placehold.it/150/ffffff/c5f015?text=hello) `#c5f015`
+
+<p style='color:red'>This is some red text.</p>
+<font color="red">This is some text!</font>
+These are <b style='color:red'>red words</b>.
+
 ## Links
 Dit zijn links:
 - ~~[A docs/home link](docs/Home.md)~~
@@ -95,4 +110,10 @@ or this
 def awesome():
     print('awesome!')
 awesome()
+```
+```bash
+rm tmp.txt
+```
+```shell
+rm tmp.txt
 ```

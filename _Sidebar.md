@@ -1,3 +1,3 @@
 # Contents
-- [Introduction](Introduction.md)
+- [Introduction](Introduction)
 - [Introduction](Introduction.md)

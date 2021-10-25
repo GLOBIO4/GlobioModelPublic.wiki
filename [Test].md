@@ -13,6 +13,7 @@ Dit zijn links:
 - ~~[A wiki/The Model link](wiki/The%3AModel)~~
 - [En nog een test](https://github.com/GLOBIO4/GlobioModelPublic/wiki/%5BEn-nog-een-test%5D)
 - ~~[En nog een test 2](wiki/%5BEn-nog-een-test%5D)~~
+- [En nog een test 3](%5BEn-nog-een-test%5D)
 
 
 ## Indents

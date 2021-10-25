@@ -50,6 +50,11 @@ https://md2pdf.netlify.com/
 4. Switch 'Destination' to **Save as PDF**.
 4. **Chrome recommended**
 
+## Task list
+- [x] #739
+- [ ] https://github.com/octo-org/octo-repo/issues/740
+- [ ] Add delight to the experience when all tasks are complete :tada:
+
 ## Tips
 - `Resize` the layout what you want.
 - After click `Transform` button, inverse the checkbox of **'Headers and Footers'**. 

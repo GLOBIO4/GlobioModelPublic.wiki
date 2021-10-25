@@ -4,7 +4,7 @@ The GLOBIO model of PBL is designed to assess past, present and future
 human-induced changes in biodiversity at regional to global scales. From
 2015 through 2017, the GLOBIO model will be updated to better serve
 upcoming biodiversity assessments and policy questions. The updated
-version of the model (GLOBIO 4.0) will include additional environmental
+version of the model (GLOBIO 4) will include additional environmental
 drivers of biodiversity as well as additional biodiversity indicators,
 including indicators of habitat extent, species diversity and ecosystem
 services. Thus, the model will be better suited to capture the
@@ -28,7 +28,7 @@ file-by-file, which was time consuming and cumbersome.
 # Objectives
 
 The following specific objectives are defined for the programming of
-GLOBIO 4.0:
+GLOBIO 4:
 
 1.  enable the model to include additional drivers of biodiversity;
 2.  enable the model to include additional biodiversity indicators

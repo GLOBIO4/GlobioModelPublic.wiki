@@ -242,18 +242,18 @@ python
 ```
 
 > ```
-> Python 3.9.0 \| packaged by conda-forge \| (default, Oct 14 2020, 22:54:35) \[MSC v.1916 64 bit (AMD64)\] on win32
-> Type \"help\", \"copyright\", \"credits\" or \"license\" for more information.
+> Python 3.9.0 | packaged by conda-forge | (default, Oct 14 2020, 22:54:35) [MSC v.1916 64 bit (AMD64)] on win32
+> Type "help", "copyright", "credits" or "license" for more information.
 > ```
 
-Import the installed Python libraries. Type:
+Import the installed Python libraries. Type (use Ctrl-Z to exit Python):
 
 ```
 import numpy
 import osgeo.gdal
 ...
 ...
-^Z
+Ctrl-Z
 ```
 For running GLOBIO special command files (.bat) will be provided.
 
@@ -264,7 +264,7 @@ Digital Elevation Model (DEM) tools for the extraction and analysis of
 hydrologic information from topography as represented by a DEM
 (http://hydrology.usu.edu/taudem/taudem5).
 
-This appendix describes how to install TauDEM on a Ubuntu 16.4 LTS
+This page describes how to install TauDEM on a Ubuntu 16.4 LTS
 server. For Linux the software must be compiled from source.
 
 TauDEM has the following dependencies:

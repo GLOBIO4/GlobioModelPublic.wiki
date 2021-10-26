@@ -24,7 +24,7 @@ extents:
 
 ```
   Name     Extent (minx, miny, maxx, maxy) in degrees
-  ---------------------------------------------------
+  -------- ------------------------------------------
   world    -180, -90, 180, 90
   wrld     -180, -90, 180, 90
   europe   -25, 33, 45, 72
@@ -36,7 +36,7 @@ The following cellsizes are defined:
 
 ```
   Name    Cellsize in degrees
-  ---------------------------
+  ------- -------------------
   10deg   10
   1deg    1
   30min   0.5
@@ -244,7 +244,7 @@ Using a global scale raster and WGS84 as coordinate reference system the
 following quantities of cells needs to be managed.
 ```
   Resolution   Degrees   Meter*   Number of cells    Total number of cells
-  ------------------------------------------------------------------------
+  ------------ --------- -------- ------------------ ---------------------
   30 minutes   0.5       55,590   720 x 360          259,200
   5 minutes    0.0833    9,265    4,320 x 2,160      9,331,200
   30 seconds   0.00833   927      43,200 x 21,600    933,120,000
@@ -258,7 +258,7 @@ rasters in Python various data types can be used. Most relevant are:
 
 ```
   Data type   Number of bytes   Value range
-  ---------------------------------------------------------------
+  ----------- ----------------- ---------------------------------
   byte        1                 0 to 255
   word        2                 0 to 65,535
   integer     4                 -2,147,483,648 tot 2,147,483,647
@@ -270,7 +270,7 @@ load a raster.
 
 ```
   Resolution   Data type   Memory (GB)
-  ------------------------------------
+  ------------ ----------- -----------
   30 minutes   byte        0.00025
   30 minutes   word        0.0005
   30 minutes   integer     0.001
@@ -327,7 +327,7 @@ The following durations of a full run are measured for tests in the VM.
 
 ```
   Resolution   Region   Duration
-  -----------------------------------
+  ------------ -------- -------------
   30 seconds   Europe   1 min 54 sec
   30 seconds   World    19 min 31 sec
 ```

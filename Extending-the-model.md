@@ -358,7 +358,7 @@ PyScripter. In most cases type errors are shown as soon as you type.
 When using Eclipse with PyDev the Python code is checked for additional
 errors.
 
-For extending GLOBIO 4.0 and adding new calculations do the following
+For extending GLOBIO 4 and adding new calculations do the following
 steps.
 
 ## Step 1 - Create new GLOBIO_ file

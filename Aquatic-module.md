@@ -1,7 +1,3 @@
-# Summary
-
-p.m.
-
 # Introduction
 
 The Aquatic module is implemented as different separate submodules of

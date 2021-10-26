@@ -1,6 +1,6 @@
 # Installing GLOBIO 4.1 environment
 
-This appendix describes how to install the software needed to run GLOBIO
+This page describes how to install the software needed to run GLOBIO
 4.1 on Windows 10 Pro and Windows 2016 (not tested).
 
 The GLOBIO 4.1 framework and model are programmed in Python (version

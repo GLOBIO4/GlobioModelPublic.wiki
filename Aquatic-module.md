@@ -129,42 +129,41 @@ Pseudocode:   -
 ```
 ## GLOBIO_AquaticDrainageToRivers.py
 ```
-Description:  Extracts river segments from drainage line                  
-              based on a discharge threshold.                             
+Description:  Extracts river segments from drainage line based on a 
+              discharge threshold.                             
 Input:        Shapefile with drainage lines.                              DRA
               Raster with river discharge.                                RDI
               Discharge threshold.                                        DTH
 Output:       Shapefile with river segments.                              OUT
 Pseudocode:   for all drainage lines from DRA do:                         
               Get bounding box of line.                                   
-              for all cells in the bounding box do:                       
-              DIS = cell value from RDI.                                  
-              if DIS > DTH:                                              
-              Add drainage line to OUT.                                   
+                for all cells in the bounding box do:                       
+                DIS = cell value from RDI.                                  
+                if DIS > DTH:                                              
+                  Add drainage line to OUT.                                   
 ```
 ## GLOBIO_AquaticDrainageToRivers_V2.py
 ```
-Description:  Extracts river segments from drainage line                  
-              based on a discharge threshold.                             
-              In the new version the cellsize parameter is                
-              removed. The working resolution is based on                 
-              the resolution of the river discharge raster.               
+Description:  Extracts river segments from drainage line based on a 
+              discharge threshold.                             
+              In the new version the cellsize parameter is removed. The 
+              working resolution is based on the resolution of the river
+              discharge raster.               
 Input:        Shapefile with drainage lines.                              DRA
               Raster with river discharge.                                RDI
               Discharge threshold.                                        DTH
 Output:       Shapefile with river segments.                              OUT
 Pseudocode:   for all drainage lines from DRA do:                         
-              Get bounding box of line.                                   
-              for all cells in the bounding box do:                       
-              DIS = cell value from RDI.                                  
-              if DIS > DTH:                                              
-              Add drainage line to OUT.                                   
-
+                Get bounding box of line.                                   
+                for all cells in the bounding box do:                       
+                  DIS = cell value from RDI.                                  
+                  if DIS > DTH:                                              
+                    Add drainage line to OUT.
 ```
 ## GLOBIO_AquaticFractions.py
 ```
-Description:  Merges watertype fractions from different                   
-              sources to one set of watertype fractions.                  
+Description:  Merges watertype fractions from different sources to one
+              set of watertype fractions.
 Input:        Raster with river fractions.                                RF
               Raster with shallow lake fractions.                         SLF
               Raster with deep lake fractions.                            DLF
@@ -173,8 +172,7 @@ Input:        Raster with river fractions.                                RF
               Raster with GLWD watertypes.                                GLWD
               Floodplain GLWD watertypes.                                 FWT
               Wetland GLWD watertypes.                                    WWT
-              Priorities of input rasters (high = 6, low                  PRIO
-              = 1)                                                        
+              Priorities of input rasters (high = 6, low = 1)             PRIO
 Output:       Raster with river fractions.                                OUTR
               Raster with floodplain fractions.                           OUTF
               Raster with shallow lake fractions.                         OUTSL
@@ -182,107 +180,111 @@ Output:       Raster with river fractions.                                OUTR
               Raster with shallow reservoir fractions.                    OUTSR
               Raster with deep reservoir fractions.                       OUTDR
               Raster with wetland fractions.                              OUTW
-Pseudocode:   OUTR = RF                                                   
-              OUTSL = SLF                                                 
-              OUTDL = DLF                                                 
-              OUTSR = SRF                                                 
-              OUTDR = DRF                                                 
-              Select GLWD = 4 or GLDW = 5.                                
-              OUTF = GLWD                                                 
-              Select GLWD = 6 or GLDW = 7 or GLDW = 8 or                  
-              GLDW = 9 or                                                 
-              GLDW = 10 or GLDW = 11 or GLDW = 12.                        
-              OUTW = GLWD                                                 
-              TOTF = total of all fractions.                              
-              for all output rasters do:                                  
-              Select cells where TOTF > 1.0.                             
-              OUT = OUT / TOTF                                            
-              When using priorities the following steps                   
-              are done.                                                   
-              Sort PRIO from high to low.                                 
-              TOTF = 0.0                                                  
-              for each input raster based on PRIO do:                     
-              if GLWD input:                                              
-              Select cells in FWT or WWT.                                 
-              OUT* = 1.0                                                 
-              TOTF = TOTF + 1.0                                           
-              else:                                                       
-              OUT* = input raster fraction.                              
-              TOTF = TOTF + input raster fraction.                        
-              if TOTF > 1.0:                                             
-              DIFF = TOTF - 1.0                                           
-              OUT* = OUT* - DIFF                                        
-              TOTF = TOTF - DIFF                                          
+Pseudocode:   OUTR = RF
+              OUTSL = SLF
+              OUTDL = DLF
+              OUTSR = SRF
+              OUTDR = DRF
 
+              Select GLWD = 4 or GLDW = 5.
+              OUTF = GLWD
+              
+              Select GLWD = 6 or GLDW = 7 or GLDW = 8 or GLDW = 9 or
+                     GLDW = 10 or GLDW = 11 or GLDW = 12.
+              OUTW = GLWD
+              TOTF = total of all fractions.
+
+              for all output rasters do:
+                Select cells where TOTF > 1.0.
+                OUT = OUT / TOTF
+              
+              When using priorities the following steps are done.
+              Sort PRIO from high to low.
+              TOTF = 0.0
+              for each input raster based on PRIO do:
+                if GLWD input:
+                  Select cells in FWT or WWT.
+                  OUT *= 1.0
+                  TOTF = TOTF + 1.0
+              else:
+                OUT *= input raster fraction.
+                TOTF = TOTF + input raster fraction.
+
+              if TOTF > 1.0:
+                DIFF = TOTF - 1.0
+                OUT *= OUT* - DIFF
+                TOTF = TOTF - DIFF
 ```
 ## GLOBIO_AquaticFragmentationDamDensity.py
 ```
-Description:  Calculates the damdensity as an indicator for               
-              river fragmentation.                                        
+Description:  Calculates the damdensity as an indicator for
+              river fragmentation.
 Input:        Shapefile with dams.                                        DAM
               Raster with catchments.                                     CAT
-Output:       Raster with damdensity (km^-1^).                            OUT
-Pseudocode:   RAS = 0                                                     
-              for all dams from DAM do:                                   
-              Get corresponding raster cell.                              
-              RAS = RAS + 1                                               
-              SUM = calculate sum of RAS per catchment.                   
-              AREA = calculate AREA of catchments.                        
-              OUT = SUM / AREA                                            
+Output:       Raster with damdensity (km-1).                              OUT
+Pseudocode:   RAS = 0
+              for all dams from DAM do:
+                Get corresponding raster cell.
+                RAS = RAS + 1
+
+              SUM = calculate sum of RAS per catchment.
+              AREA = calculate AREA of catchments.
+              OUT = SUM / AREA
 ```
 ## GLOBIO_AquaticFragmentationFragmentLength.py
 ```
-Description:  Calculates the river fragment length as an                  
-              indicator for river fragmentation.                          
+Description:  Calculates the river fragment length as an indicator for
+              river fragmentation.
 Input:        Shapefile with river fragments.                             RIV
 Output:       Raster with river fragment lengths (km).                    OUT
-Pseudocode:   CELLS = create list with cell-ids.                          
-              for all fragments from RIV do:                              
-              Get bounding box of fragment.                               
-              for all cells in the bounding box do:                       
-              if fragment intersects cell:                                
-              Append length to CELLS.                                     
-              for all cells in CELLS do:                                  
-              CELLS = update length at junctions as mean of               
-              all lengths.                                                
-              for all cells in CELLS do:                                  
-              OUT = length                                                
+Pseudocode:   CELLS = create list with cell-ids.
+              for all fragments from RIV do:
+                Get bounding box of fragment.
+                for all cells in the bounding box do:
+                  if fragment intersects cell:
+                    Append length to CELLS.
+
+              for all cells in CELLS do:
+                CELLS = update length at junctions as mean of all lengths.
+
+              for all cells in CELLS do:
+                OUT = length
 ```
 ## GLOBIO_AquaticFragmentationRCI.py
 ```
-Description:  Calculates the River Connectivity Index (RCI)               
-              as an indicator for river fragmentation.                    
+Description:  Calculates the River Connectivity Index (RCI) as an 
+              indicator for river fragmentation.
 Input:        Shapefile with river fragments.                             RIV
               Raster with catchments.                                     CAT
 Output:       Raster with RCI.                                            OUT
-Pseudocode:   FRAGLENGTHS = create list with fragment-id                  
-              and cathment-id.                                            
-              TOTLENGTHS = create list with cathment-id.                  
-              for all fragments from RIV do:                              
-              Get bounding box of fragment.                               
-              for all cells in the bounding box do:                       
-              Get fragment intersections with cell.                       
-              LEN = length of all intersections.                          
-              Add LEN to FRAGLENGTHS.                                     
-              Add LEN to TOTLENGTHS.                                      
-              RCIS = create list with cathment-id.                        
-              for all lengths in FRAGLENGTHS do:                          
-              Get catchment-id.                                           
-              With catchment-id do:                                       
-              RCIS = RCIS + fragment length \^ 2 /                        
-              TOTLENGTHS \^ 2                                             
-              for all rci in RCIS do:                                     
-              rci = rci * 100                                            
-              for all fragments from RIV do:                              
-              Get bounding box of fragment.                               
-              for all cells in the bounding box do:                       
-              if fragment intersections with cell:                        
-              OUT = get corresponding rci from RCIS.                      
+Pseudocode:   FRAGLENGTHS = create list with fragment-id and cathment-id.
+              TOTLENGTHS = create list with cathment-id.
+              for all fragments from RIV do:
+                Get bounding box of fragment.
+                for all cells in the bounding box do:
+                  Get fragment intersections with cell.
+                  LEN = length of all intersections.
+                  Add LEN to FRAGLENGTHS.
+                  Add LEN to TOTLENGTHS.
+
+              RCIS = create list with cathment-id.
+              for all lengths in FRAGLENGTHS do:
+                Get catchment-id.
+                With catchment-id do:
+                  RCIS = RCIS + fragment length ^ 2 / TOTLENGTHS ^ 2
+
+              for all rci in RCIS do:
+                rci = rci * 100
+              for all fragments from RIV do:
+                Get bounding box of fragment.
+                for all cells in the bounding box do:
+                  if fragment intersections with cell:
+                  OUT = get corresponding rci from RCIS.
 ```
 ## GLOBIO_AquaticLakeReservoirFractions.py
 ```
-Description:  Calculates fractions for shallow or deep                    
-              lakes and reservoirs.                                       
+Description:  Calculates fractions for shallow or deep lakes 
+              and reservoirs.
 Input:        Shapefile with lakes and reservoirs.                        LR
               Type fieldname.                                             LFN
               Lake types.                                                 LTY
@@ -293,175 +295,169 @@ Output:       Raster with shallow lake fractions.                         OUTSL
               Raster with deep lake fractions.                            OUTDL
               Raster with shallow reservoir fractions.                    OUTSR
               Raster with deep reservoir fractions.                       OUTDR
-Pseudocode:   Select all polygons from LR where LFN in                    
-              LTY.                                                        
-              And select all polygons from LR where DFN                   
-              <= DTH.                                                    
-              < function >                                              
-              for all polygons from LR do:                                
-              Get bounding box of polygon.                                
-              for all cells in the bounding box do:                       
-              AREA = 0                                                    
-              if polygon fully contains cell:                             
-              AREA = area of cell                                         
-              else:                                                       
-              if polygon intersects cell:                                 
-              AREA = area of intersections                                
-              OUTA = AREA                                                 
-              TOTAREA = create raster with cell areas.                    
-              for all cells in OUTA do:                                   
-              OUTSL = OUTA / TOTAREA                                      
-              Select all polygons from LR where LFN in                    
-              LTY.                                                        
-              And select all polygons from LR where DFN                   
-              > DTH.                                                     
-              Do < function >.                                          
-              Save to OUTDL.                                              
-              Select all polygons from LR where LFN in                    
-              RTY.                                                        
-              And select all polygons from LR where DFN                   
-              <= DTH.                                                    
-              Do < function >.                                          
-              Save to OUTSR.                                              
-              Select all polygons from LR where LFN in                    
-              RTY.                                                        
-              And select all polygons from LR where DFN                   
-              > DTH.                                                     
-              Do < function >.                                          
-              Save to OUTDR.                                              
+Pseudocode:   Select all polygons from LR where LFN in LTY.
+              And select all polygons from LR where DFN <= DTH.
+
+              < function >
+              for all polygons from LR do:
+                Get bounding box of polygon.
+                for all cells in the bounding box do:
+                  AREA = 0
+                  if polygon fully contains cell:
+                    AREA = area of cell
+                  else:
+                    if polygon intersects cell:
+                      AREA = area of intersections
+                  OUTA = AREA
+              TOTAREA = create raster with cell areas.
+              for all cells in OUTA do:
+                OUTSL = OUTA / TOTAREA
+
+              Select all polygons from LR where LFN in LTY.
+              And select all polygons from LR where DFN > DTH.
+              Do < function >.
+              Save to OUTDL.
+
+              Select all polygons from LR where LFN in RTY.
+              And select all polygons from LR where DFN <= DTH.
+              Do < function >.
+              Save to OUTSR.
+
+              Select all polygons from LR where LFN in RTY.
+              And select all polygons from LR where DFN > DTH.
+              Do < function >.
+              Save to OUTDR.
 ```
 ## GLOBIO_AquaticRiverFractions.py
 ```
-Description:  Calculates fractions for rivers.                            
+Description:  Calculates fractions for rivers.
 Input:        Shapefile with rivers.                                      RIV
               Average river width (km).                                   WTH
 Output:       Raster with river fractions.                                OUTF
-Pseudocode:   for all river segments from RIV do:                         
-              Get bounding box of polygon.                                
-              for all cells in the bounding box do:                       
-              Get intersections from cell and river                       
-              segment.                                                    
-              LEN = get length of all intersections.                      
-              for all cells in LEN do:                                    
-              AREA = LEN * WTH                                           
-              CORRA = AREA * RATIO (i.e. correction for                  
-              high/low latitude)                                          
-              TOTAREA = create raster with cell areas.                    
-              for all cells in CORRA do:                                  
-              OUTF = CORRA / TOTAREA                                      
+Pseudocode:   for all river segments from RIV do:
+                Get bounding box of polygon.
+                for all cells in the bounding box do:
+                  Get intersections from cell and river segment.
+                  LEN = get length of all intersections.
+
+              for all cells in LEN do:
+                AREA = LEN * WTH
+                CORRA = AREA * RATIO (i.e. correction for high/low latitude)
+
+              TOTAREA = create raster with cell areas.
+
+              for all cells in CORRA do:
+                OUTF = CORRA / TOTAREA
 ```
 ## GLOBIO_AquaticRiverFractions_V2.py
 ```
-Description:  Calculates fractions for rivers.                            
-              In the new version the river width is now                   
-              calculated based on the river discharge                     
-              using the formula: w = a * Q\^b (in meters)                
-              instead of using a constant river width, .                  
-              Also the lakes and reservoirs are                           
-              \"excluded\" from the rivers. Using the                     
-              lakes and reservoirs is optional.                           
+Description:  Calculates fractions for rivers.
+              In the new version the river width is now calculated based
+              on the river discharge using the formula 
+                 w = a * Q^b (in meters)
+              instead of using a constant river width.
+              Also the lakes and reservoirs are "excluded" from the 
+              rivers. Using the lakes and reservoirs is optional.
 Input:        Shapefile with rivers.                                      RIV
-              Shapefile with lakes and reservoirs                         LR
-              (optional).                                                 
+              Shapefile with lakes and reservoirs (optional).             LR
               Raster with river discharge.                                RDI
               River width factor A.                                       RWA
               River width factor NB.                                      RWB
 Output:       Raster with river fractions.                                OUTF
-Pseudocode:   if LR specified:                                            
-              RIV = Exclude the lakes/reservoirs from the                 
-              rivers.                                                     
-              for all river segments from RIV do:                         
-              Get bounding box of polygon.                                
-              for all cells in the bounding box do:                       
-              Get intersections from cell and river                       
-              segment.                                                    
-              LEN = get length (km.) of all intersections.                
-              for all cells in RDI do:                                    
-              Calculate width (km.) from river discharge.                 
-              WTH = RWA * ( RDI ** RWB) / 1000                         
-              for all cells in LEN do:                                    
-              AREA = LEN * WTH                                           
-              CORRAREA = AREA * RATIO (i.e. correction                   
-              for high/low latitude)                                      
-              TOTAREA = create raster with cell areas.                    
-              for all cells in CORRA do:                                  
-              OUTF = CORRAREA / TOTAREA                                   
+Pseudocode:   if LR specified:
+                RIV = Exclude the lakes/reservoirs from the rivers.
+
+              for all river segments from RIV do:
+                Get bounding box of polygon.
+                for all cells in the bounding box do:
+                  Get intersections from cell and river segment.
+                  LEN = get length (km.) of all intersections.
+                  
+              for all cells in RDI do:
+                Calculate width (km.) from river discharge.
+                WTH = RWA * ( RDI ** RWB) / 1000
+                
+              for all cells in LEN do:
+                AREA = LEN * WTH
+                CORRAREA = AREA * RATIO (i.e. correction for high/low latitude)
+
+              TOTAREA = create raster with cell areas.
+              
+              for all cells in CORRA do:
+                OUTF = CORRAREA / TOTAREA
 ```
 ## GLOBIO_AquaticRiverFragments.py
 ```
-Description:  Creates river fragments (i.e. parts separated               
-              by dams) from river segments.                               
+Description:  Creates river fragments (i.e. parts separated by dams) 
+              from river segments.
 Input:        Shapefile with connected rivers.                            RIV
               Shapefile with dams.                                        DAM
 Output:       Shapefile with river fragments.                             OUT
-Pseudocode:   for all rivers from RIV do:                                 
-              Get bounding box of river.                                  
-              Select all dams from DAM in bounding box.                   
-              for all river segments from river do:                       
-              CON1 = get connected river segments from                    
-              segment start, skip                                         
-              duplicate segments, stop at dam or river                    
-              start/endpoint                                              
-              CON2 = get connected river segments from                    
-              segment end, skip                                           
-              duplicate segments, stop at dam or river                    
-              start/endpoint                                              
-              CON = CON1 + CON2 + river segment.                          
-              Calculate length of all CON segments.                       
-              Converts CON segments to fragment                           
-              (multi-line), add length.                                   
-              Add river fragment to OUT.                                  
+Pseudocode:   for all rivers from RIV do:
+                Get bounding box of river.
+                Select all dams from DAM in bounding box.
+                for all river segments from river do:
+                  CON1 = get connected river segments from segment start,
+                         skip duplicate segments, stop at dam or river
+                         start/endpoint
+                  CON2 = get connected river segments from segment end,
+                         skip duplicate segments, stop at dam or river
+                         start/endpoint
+                  CON = CON1 + CON2 + river segment.
+                  Calculate length of all CON segments.
+                  Converts CON segments to fragment (multi-line), add 
+                  length.
+                  Add river fragment to OUT.
 ```
 ## GLOBIO_AquaticSplitRivers.py
 ```
-Description:  Splits river segments at (nearby) dam locations.            
+Description:  Splits river segments at (nearby) dam locations.
 Input:        Shapefile with river segments.                              RIV
               Shapefile with dams.                                        DAM
               Search tolerance (degree).                                  TOL
 Output:       Shapefile with splitted river segments.                     OUTR
               Shapefile with snapped dam locations.                       OUTD
-Pseudocode:   for all dams in DAM do:                                     
-              Get point on nearest river segment (within TOL).            
-              if point on river segment found:                            
-              RIVWITHDAMS = Add found river segment.                      
-              Add dam to found river segment.                             
-              for all river segments in RIV do:                           
-              if river segment in RIVWITHDAMS:                            
-              Split river segment on found dam locations.                 
-              Add new river segments to OUTR.                             
-              Add found dam locations to OUTD.                            
-              else:                                                       
-              Add river segment to OUTR.                                  
+Pseudocode:   for all dams in DAM do:
+                Get point on nearest river segment (within TOL).
+                if point on river segment found:
+                  RIVWITHDAMS = Add found river segment.
+                  Add dam to found river segment.
+
+              for all river segments in RIV do:
+                if river segment in RIVWITHDAMS:
+                  Split river segment on found dam locations.
+                  Add new river segments to OUTR.
+                  Add found dam locations to OUTD.
+                else:
+                  Add river segment to OUTR.
 
 ```
 ## GLOBIO_AquaticStreamflow30sec
 ```
-Description:  Creates a 30 arcsec raster with downscaled                  
-              (pcr-globwb) streamflow discharge.                          
-              Remark: For calculating the streamflow for                  
-              different months this module should be                      
-              called for each month.                                      
-Input:        Raster with 5 arcmin scenario streamflow                    SC5
-              discharge (m3/s).                                           
+Description:  Creates a 30 arcsec raster with downscaled (pcr-globwb) 
+              streamflow discharge.
+              Remark: For calculating the streamflow for different months
+              this module should be called for each month.
+Input:        Raster with 5 arcmin scenario                               SC5
+              streamflow discharge (m3/s).
               Raster with 5 arcmin reference mean                         RMN5
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
               Raster with 5 arcmin reference minimum                      RMI5
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
               Raster with 5 arcmin reference maximum                      RMA5
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
               Raster with 30 arcsec reference mean                        RMN30
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
               Raster with 30 arcsec reference minimum                     RMI30
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
               Raster with 30 arcsec reference maximum                     RMA30
-              streamflow discharge (m3/s).                                
+              streamflow discharge (m3/s).
 Output:       Raster with streamflow discharge (m3/s).                    OUT
-Pseudocode:   Select SC5 <= RMN5:                                        
-              OUT = RMN30 - ((RMN30 - RMI30)/(RMN5 -                      
-              RMI5)) * (RMN5 - SC5)                                      
-              Select SC5 > RMN5:                                         
-              OUT = RMN30 + ((RMA30 - RMN30)/(RMA5 -                      
-              RMN5)) * (SC5-RMN5)                                        
+Pseudocode:   Select SC5 <= RMN5:
+                OUT = RMN30 - ((RMN30 - RMI30)/(RMN5 - RMI5)) * (RMN5 - SC5)
+
+              Select SC5 > RMN5:
+                OUT = RMN30 + ((RMA30 - RMN30)/(RMA5 - RMN5)) * (SC5-RMN5)
 ```
 # Submodules
 
@@ -470,22 +466,18 @@ These scripts are located in the */Calculations* directory.
 
 ## GLOBIO_CalcAquaticAAPFD.py
 ```
-Description:  Calculates the Ammended Annual Proportional                 
-              Flow Deviation.                                             
-Input:        Rasters with actual discharge per month                     AD
-              (m3/s).                                                     
-              Rasters with reference discharge per month                  RD
-              (m3/s).                                                     
-              Rasters with mean reference discharge per                   MRD
-              month (m3/s).                                               
+Description:  Calculates the Ammended Annual Proportional Flow Deviation.
+Input:        Rasters with actual discharge per month (m3/s).             AD
+              Rasters with reference discharge per month (m3/s).          RD
+              Rasters with mean reference discharge per month (m3/s).     MRD
               Raster with river fractions.                                RF
               Raster with floodplain fractions.                           FF
 Output:       Raster with AAPFD (m3/s).                                   OUT
-Pseudocode:   Select RF > 0.0 or FF > 0.0.                              
-              Sum = 0                                                     
-              for all months do:                                          
-              Sum = Sum + SQR((AD - RD) / MRD)                            
-              OUT = SQRT(Sum)                                             
+Pseudocode:   Select RF > 0.0 or FF > 0.0.
+              Sum = 0
+              for all months do:
+                Sum = Sum + SQR((AD - RD) / MRD)
+              OUT = SQRT(Sum)
 ```
 
 ![\
@@ -495,7 +487,7 @@ height="18.766cm"}
 
 ## GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
 ```
-Description:  Calculates the AAPFD MSA for floodplains.                   
+Description:  Calculates the AAPFD MSA for floodplains.
 Input:        Raster with AAPFD (m3/s).                                   AA
               Raster with floodplain fractions.                           FF
               Factor A.                                                   A
@@ -503,49 +495,44 @@ Input:        Raster with AAPFD (m3/s).                                   AA
               Factor C.                                                   C
               Factor D.                                                   D
 Output:       Raster with AAPFD MSA for floodplains.                      OUT
-Pseudocode:   Select FF > 0.0                                            
-              OUT = A * exp(B / (log10(AA+D) + C)                        
+Pseudocode:   Select FF > 0.0
+              OUT = A * exp(B / (log10(AA+D) + C)
 ```
 ## GLOBIO_CalcAquaticFloodplainMSA.py
 ```
-Description:  Calculates the aquatic MSA for floodplains.                 
+Description:  Calculates the aquatic MSA for floodplains.
 Input:        Raster with landuse MSA for wetlands and floodplains.       LUM
               Raster with AAPFD MSA for floodplains.                      AAM
               Raster with floodplain fractions.                           FF
 Output:       Raster with MSA for floodplains.                            OUT
-Pseudocode:   Select FF > 0.0                                            
-              OUT = LUM * AAM                                            
+Pseudocode:   Select FF > 0.0
+              OUT = LUM * AAM
 ```
 ## GLOBIO_CalcAquaticFRHLU.py
 ```
-Description:  Calculates the anthropogenic landuse                        
-              fractions in upstream catchments (FRHLU).                   
+Description:  Calculates the anthropogenic landuse fractions in 
+              upstream catchments (FRHLU).
 Input:        Raster with landuse (10 arc-sec).                           LU
               Raster with flow directions.                                FL
 Output:       Raster with FRHLU fractions.                                FRHLU
-              Raster with anthropogenic landuse                           OUT
-              fractions.                                                  
-Pseudocode:   Calculate 10 arc-sec raster with cell area.                 
-              Select from area raster where LU<>urban                   
-              and LU<>crop and LU<>pasture.                           
-              Set area to 0.0.                                            
-              Resample 10 arc-sec to 30 arc-sec and sum                   
-              anthropogenic areas.                                        
-              Calculate 30 arc-sec raster with cell area                  
-              (total area).                                               
-              Calculate anthropogenic fractions =                         
-              anthropogenic area / total area.                            
-              Calculate accumulative upstream area                        
-              (AreaD8) of anthropogenic fractions using                   
-              FL.                                                         
-              Calculate total accumulative upstream area                  
-              (AreaD8) using FL.                                          
-              OUT = accumulative anthropogenic area /                     
-              total accumulative area.                                    
+              Raster with anthropogenic landuse fractions.                OUT
+Pseudocode:   Calculate 10 arc-sec raster with cell area.
+              Select from area raster where LU<>urban and 
+                                            LU<>crop and LU<>pasture.
+              Set area to 0.0.
+              Resample 10 arc-sec to 30 arc-sec and sum
+              anthropogenic areas.
+              Calculate 30 arc-sec raster with cell area (total area).
+              Calculate anthropogenic fractions = 
+                                        anthropogenic area / total area.
+              Calculate accumulative upstream area (AreaD8) of 
+                                        anthropogenic fractions using FL.
+              Calculate total accumulative upstream area (AreaD8) using FL.
+              OUT = accumulative anthropogenic area / total accumulative area.
 ```
 ## GLOBIO_CalcAquaticLakeDeepMSA.py
 ```
-Description:  Calculates the aquatic MSA for deep lakes.                  
+Description:  Calculates the aquatic MSA for deep lakes.
 Input:        Raster with N concentration (g/m3).                         NC
               Raster with P concentration (g/m3).                         PC
               Raster with deep lake fractions.                            SLF
@@ -556,25 +543,30 @@ Input:        Raster with N concentration (g/m3).                         NC
               P factor B.                                                 P_B
               P factor C.                                                 P_C
 Output:       Raster with MSA for deep lakes.                             OUT
-Pseudocode:   Select SLF > 0.0.                                          
-              N_MSA = exp(N_A + N_B * log(NC+N_C))/(1.0 +                
-              exp(N_A + N_B * log(NC+N_C)))                              
-              P_MSA = exp(P_A + P_B * log(PC+P_C))/(1.0 +                
-              exp(P_A + P_B * log(PC+P_C)))                              
-              Select where both NC and PC has data.                       
-              OUT = maximum(N_MSA,P_MSA)                                  
-              Select where NC has data and PC not .                       
-              OUT = N_MSA                                                 
-              Select where PC has data and NC not.                        
-              OUT = P_MSA                                                 
+Pseudocode:   Select SLF > 0.0.
+
+              N_MSA = exp(N_A + N_B * log(NC+N_C))/(1.0 +
+                                            exp(N_A + N_B * log(NC+N_C)))
+ 
+              P_MSA = exp(P_A + P_B * log(PC+P_C))/(1.0 +
+                                            exp(P_A + P_B * log(PC+P_C)))
+
+              Select where both NC and PC has data.
+              OUT = maximum(N_MSA,P_MSA)
+
+              Select where NC has data and PC not .
+              OUT = N_MSA
+
+              Select where PC has data and NC not.
+              OUT = P_MSA
 ```
 ## GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
 ```
-Description:  Calculates the concentration of cyano                       
-              bacteria in lakes and reservoirs.                           
+Description:  Calculates the concentration of cyano bacteria in lakes 
+              and reservoirs.
 Input:        Raster with N concentration (g/m3).                         NC
               Raster with P concentration (g/m3).                         PC
-              Raster with surface water temperature (ÂºC).                WT
+              Raster with surface water temperature (ºC).                 WT
               Raster with shallow lake fractions.                         SLF
               Raster with deep lake fractions.                            DLF
               Raster with shallow reservoir fractions.                    SRF
@@ -594,48 +586,45 @@ Input:        Raster with N concentration (g/m3).                         NC
               CB factor E.                                                C_E
               CB factor F.                                                C_F
 Output:       Raster concentration cyano bacteria in lakes                OUT
-              and reservoirs (g ww/m3).                                   
-Pseudocode:   Select SLF > 0.0 or DLF > 0.0 or SRF >                   
-              0.0 or DSF > 0.0.                                          
-              Select water temperature >= TT.                            
-              FT = FT_A + FT_B * (power(WT / TT,FT_C) -                  
-              1.0)                                                        
-              Select water temperature < TT.                             
-              FT = FT_D + FT_E * (power(WT / TT,FT_F) -                  
-              1.0)                                                        
-              Select PC > 0.0.                                           
-              if NC/PC <= TT:                                            
-              FTNTP = 1.0 - NP_A * (NC / (PC * TT) -                    
-              1.0)                                                        
-              else:                                                       
-              FTNTP = 1.0                                                 
-              OUT = CB_A * power(CB_B * log10(CB_C *                   
-              max(PC,CB_D)) - CB_E,CB_F) * FTNTP * FT                   
+              and reservoirs (g ww/m3).
+Pseudocode:   Select SLF > 0.0 or DLF > 0.0 or SRF > 0.0 or DSF > 0.0.
+
+              Select water temperature >= TT.
+              FT = FT_A + FT_B * (power(WT / TT,FT_C) - 1.0)
+
+              Select water temperature < TT.
+              FT = FT_D + FT_E * (power(WT / TT,FT_F) - 1.0)
+
+              Select PC > 0.0.
+              if NC/PC <= TT:
+                FTNTP = 1.0 - NP_A * (NC / (PC * TT) - 1.0)
+              else:
+                FTNTP = 1.0
+
+              OUT = CB_A * power(CB_B * log10(CB_C * max(PC,CB_D)) - CB_E,CB_F) 
+                                                   * FTNTP * FT
 ```
 ## GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
 ```
-Description:  Calculates the median surface water                         
-              temperature across months in lakes and                      
-              reservoirs.                                                 
-Input:        Rasters with water temperatuur per month                    WT
-              (ÂºC).                                                      
-              Temperature threshold (ÂºC).                                TT
+Description:  Calculates the median surface water temperature across 
+              months in lakes and reservoirs.
+Input:        Rasters with water temperatuur per month (ºC).              WT
+              Temperature threshold (ºC).                                 TT
               Raster with shallow lake fractions.                         SLF
               Raster with deep lake fractions.                            DLF
               Raster with shallow reservoir fractions.                    SRF
               Raster with deep reservoir fractions.                       DRF
-Output:       Rasterwith median surface water temperature                 OUT
-              (ÂºC).                                                      
-Pseudocode:   Select SLF > 0.0 or DLF > 0.0 or SRF > 0.0               
-              or DRF > 0.0                                               
-              for all months do:                                          
-              Select cells > TT                                          
-              Calculate median across months                              
-              OUT = median across months                                  
+Output:       Rasterwith median surface water temperature (ºC).           OUT
+              
+Pseudocode:   Select SLF > 0.0 or DLF > 0.0 or SRF > 0.0 or DRF > 0.0
+              for all months do:
+                Select cells > TT
+                Calculate median across months
+              OUT = median across months
 ```
 ## GLOBIO_CalcAquaticLakeShallowMSA.py
 ```
-Description:  Calculates the aquatic MSA for shallow lakes.               
+Description:  Calculates the aquatic MSA for shallow lakes.
 Input:        Raster with N concentration (g/m3).                         NC
               Raster with P concentration (g/m3).                         PC
               Raster with shallow lake fractions.                         SLF
@@ -646,21 +635,26 @@ Input:        Raster with N concentration (g/m3).                         NC
               P factor B.                                                 P_B
               P factor C.                                                 P_C
 Output:       Raster with MSA for shallow lakes.                          OUT
-Pseudocode:   Select SLF > 0.0.                                          
-              N_MSA = exp(N_A + N_B * log(NC+N_C))/(1.0 +                
-              exp(N_A + N_B * log(NC+N_C)))                              
-              P_MSA = exp(P_A + P_B * log(PC+P_C))/(1.0 +                
-              exp(P_A + P_B * log(PC+P_C)))                              
-              Select where both NC and PC has data.                       
-              OUT = maximum(N_MSA,P_MSA)                                  
-              Select where NC has data and PC not .                       
-              OUT = N_MSA                                                 
-              Select where PC has data and NC not.                        
-              OUT = P_MSA                                                 
+Pseudocode:   Select SLF > 0.0.
+
+              N_MSA = exp(N_A + N_B * log(NC+N_C))/(1.0 +
+                                           exp(N_A + N_B * log(NC+N_C)))
+
+              P_MSA = exp(P_A + P_B * log(PC+P_C))/(1.0 +
+                                           exp(P_A + P_B * log(PC+P_C)))
+
+              Select where both NC and PC has data.
+              OUT = maximum(N_MSA,P_MSA)
+
+              Select where NC has data and PC not .
+              OUT = N_MSA
+
+              Select where PC has data and NC not.
+              OUT = P_MSA
 ```
 ## GLOBIO_CalcAquaticMSA.py
 ```
-Description:  Calculates the total aquatic MSA.                           
+Description:  Calculates the total aquatic MSA.
 Input:        Raster with shallow lake MSA.                               SLM
               Raster with deep lake MSA.                                  DLM
               Raster with shallow reservoir MSA.                          SRM
@@ -676,30 +670,30 @@ Input:        Raster with shallow lake MSA.                               SLM
               Raster with floodplain fractions.                           FF
               Raster with wetland fractions.                              WF
 Output:       Raster with total aquatic MSA.                              OUT
-Pseudocode:   Select SLF > 0.0 or DRF > 0.0 or SRF > 0.0               
-              or DRF > 0.0 or RF > 0.0 or FF >                         
-              0.0 or WF > 0.0                                            
-              SumMSA = 0                                                  
-              SumFR = 0                                                   
-              for all MSA/fraction rasters r do:                          
-              SumMSA = SumMSA + rM * rF                                  
-              SumFR = SumFR + rF                                          
-              Selecteer SumFR > 0.0                                      
-              OUT = SumMSA / SumFR                                        
+Pseudocode:   Select SLF > 0.0 or DRF > 0.0 or SRF > 0.0 or DRF > 0.0 or 
+                                          RF > 0.0 or FF > 0.0 or WF > 0.0
+              SumMSA = 0
+              SumFR = 0
+              for all MSA/fraction rasters r do:
+                SumMSA = SumMSA + rM * rF
+                SumFR = SumFR + rF
+
+              Select SumFR > 0.0
+              OUT = SumMSA / SumFR
 ```
 ## GLOBIO_CalcAquaticReservoirMSA.py
 ```
-Description:  Calculates the aquatic MSA for reservoirs.                  
+Description:  Calculates the aquatic MSA for reservoirs.
 Input:        Raster with shallow reservoir fractions.                    SRF
               Raster with deep reservoir fractions.                       DRF
               Reservoir MSA.                                              RM
 Output:       Raster with MSA for reservoirs.                             OUT
-Pseudocode:   Select SRF > 0.0 or DRF > 0.0                             
-              OUT = RM                                                    
+Pseudocode:   Select SRF > 0.0 or DRF > 0.0
+              OUT = RM
 ```
 GLOBIO_CalcAquaticRiverAAPFDMSA.py
 ```
-Description:  Calculates the AAPFD MSA for rivers.                        
+Description:  Calculates the AAPFD MSA for rivers.
 Input:        Raster with AAPFD (m3/s).                                   AA
               Raster with river fractions.                                RF
               Factor A                                                    A
@@ -707,13 +701,13 @@ Input:        Raster with AAPFD (m3/s).                                   AA
               Factor C                                                    C
               Factor D                                                    D
 Output:       Raster with AAPFD MSA for rivers.                           OUT
-Pseudocode:   Select RF > 0.0                                            
-              OUT = max(A,B * log10(AA + D) + C)                         
+Pseudocode:   Select RF > 0.0
+              OUT = max(A,B * log10(AA + D) + C)
 ```
 ## GLOBIO_CalcAquaticRiverFragmentationMSA.py
 ```
-Description:  Calculates the aquatic MSA for river                        
-              fragmentation.                                              
+Description:  Calculates the aquatic MSA for river
+              fragmentation.
 Input:        Raster with distance to downstream dams (km).               DDS
               Raster with distance to upstream dams (km).                 DUS
               Raster with length of river fragments (km).                 FL
@@ -727,86 +721,85 @@ Input:        Raster with distance to downstream dams (km).               DDS
               Factor E                                                    E
               Factor F                                                    F
 Output:       Raster with MSA for river fragmentation.                    OUT
-Pseudocode:   Select RF > 0.0                                            
-              OUT = A + B * DDS + C * DUS + D * FL + E                 
-              * DD + F * RCI                                            
+Pseudocode:   Select RF > 0.0
+              OUT = A + B * DDS + C * DUS + D * FL + E * DD + F * RCI
 ```
 ## GLOBIO_CalcAquaticRiverFRHLUMSA.py
 ```
-Description:  Calculates the landuse MSA for rivers.                      
+Description:  Calculates the landuse MSA for rivers.
 Input:        Raster with FRHLU fractions.                                LUF
               Raster with river fractions.                                RF
               Factor A.                                                   A
 Output:       Raster with the landuse MSA for rivers.                     OUT
-Pseudocode:   Select RF > 0.0                                            
-              OUT = 1.0 - A* LUF                                         
+Pseudocode:   Select RF > 0.0
+              OUT = 1.0 - A* LUF
 ```
 GLOBIO_CalcAquaticRiverMSA.py
 ```
-Description:  Calculates the aquatic MSA for rivers.                      
+Description:  Calculates the aquatic MSA for rivers.
 Input:        Raster with MSA for river fragmentation (optional).         RFM
               Raster with landuse MSA for rivers.                         LM
               Raster with AAPFD MSA for rivers.                           AM
               Raster with river fractions.                                RF
 Output:       Raster with MSA for rivers.                                 OUT
-Pseudocode:   Select RF > 0.0                                            
-              if RFM is specified:                                        
-              OUT = RFM * LM * AM                                       
-              else:                                                       
-              OUT = LM * AM                                              
+Pseudocode:   Select RF > 0.0
+
+              if RFM is specified:
+                OUT = RFM * LM * AM
+              else:
+                OUT = LM * AM
 ```
 ## GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
 ```
-Description:  Calculates the aquatic landuse MSA for                      
-              wetlands and floodplains.                                   
+Description:  Calculates the aquatic landuse MSA for wetlands and 
+              floodplains.
 Input:        Raster with FRHLU fractions.                                LUF
               Raster with wetland fractions.                              WF
               Raster with floodplain fractions.                           FF
               Factor A.                                                   A
 Output:       Raster with landuse MSA for wetlands and                    OUT
-              floodplains.                                                
-Pseudocode:   Select WF > 0.0 or FF > 0.0                               
-              OUT = 1.0 - A * LUF                                        
+              floodplains.
+Pseudocode:   Select WF > 0.0 or FF > 0.0
+              OUT = 1.0 - A * LUF
 ```
 ## GLOBIO_CalcAquaticWetlandLossFractions.py
 ```
-Description:  Calculates the fractions of loss and actual                 
-              wetlands.                                                   
+Description:  Calculates the fractions of loss and actual wetlands.
 Input:        Raster with landuse (10 arc-sec).                           LU
               Raster with wetland fractions.                              WF
 Output:       Raster with wetland loss fractions.                         OUTL
               Raster with actual wetland fractions.                       OUTA
-Pseudocode:   Calculate 10 arc-sec raster with cell area.                 
-              Select from area raster where LU<>urban                   
-              and LU<>crop and LU<>pasture.                           
-              Set area to 0.0.                                            
-              Resample 10 arc-sec to 30 arc-sec and sum                   
-              anthropogenic areas.                                        
-              Calculate 30 arc-sec raster with cell area                  
-              (total area).                                               
-              Calculate anthropogenic fractions =                         
-              anthropogenic area / total area.                            
-              Select WF > 0.0.                                           
-              OUTL = WF * anthropogenic fractions                        
-              OUTA = WF - OUTL                                            
+Pseudocode:   Calculate 10 arc-sec raster with cell area.
+              Select from area raster where LU<>urban and 
+                                            LU<>crop and LU<>pasture.
+              Set area to 0.0.
+              Resample 10 arc-sec to 30 arc-sec and sum anthropogenic areas.
+              Calculate 30 arc-sec raster with cell area (total area).
+              Calculate anthropogenic fractions = anthropogenic area / total area.
+
+              Select WF > 0.0.
+              OUTL = WF * anthropogenic fractions
+              OUTA = WF - OUTL
 ```
 ## GLOBIO_CalcAquaticWetlandMSA.py
 ```
-Description:  Calculates the aquatic MSA for wetlands.                    
+Description:  Calculates the aquatic MSA for wetlands.
 Input:        Raster with landuse MSA for wetlands and floodplains.       LUM
               Raster with wetland loss fractions.                         LF
               Raster with actual wetland fractions.                       AF
               Wetland loss MSA.                                           WLM
 Output:       Raster with MSA for wetlands.                               OUT
-Pseudocode:   LOM = WLM                                                   
-              Select AF > 0.0 or LF > 0.0.                              
-              SumMSA = 0                                                  
-              SumFR = 0                                                   
-              for all MSA/fraction rasters r do:                          
-              SumMSA = SumMSA + rM * rF                                  
-              SumFR = SumFR + rF                                          
-              Selecteer SumFR > 0.0                                      
-              OUT = SumMSA / SumFR                                        
+Pseudocode:   LOM = WLM
+
+              Select AF > 0.0 or LF > 0.0.
+
+              SumMSA = 0
+              SumFR = 0
+              for all MSA/fraction rasters r do:
+                SumMSA = SumMSA + rM * rF
+                SumFR = SumFR + rF
+                Selecteer SumFR > 0.0
+                OUT = SumMSA / SumFR
 ```
 # Running the submodules
 

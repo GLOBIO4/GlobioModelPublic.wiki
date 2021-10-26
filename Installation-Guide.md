@@ -185,8 +185,8 @@ conda install -c conda-forge taudem
 
 When installing, you possibly get the following message:
 
-The following packages will be DOWNGRADED:
 > ```
+> The following packages will be DOWNGRADED:
 > gdal                  3.2.0-py39h6795fcd_0 --> 3.1.4-py39hda8168b_0
 > libgdal                   3.2.0-h0d43894_0 --> 3.1.4-h0e5aa5a_0
 > ```

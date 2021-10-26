@@ -60,7 +60,7 @@ During installation select or type:
 
 ```
 All Users
-C:\\Anaconda3
+C:\Anaconda3
 Add Anaconda3 to the system PATH environment variable       OFF
 Register Anaconda3 as the system Python 3.8                 ON
 ```
@@ -103,7 +103,7 @@ To update Conda with the latest version open a "Command Prompt" and
 type:
 
 ```
-cd \\Anaconda3
+cd \Anaconda3
 
 conda update -n base -c defaults conda
 ```

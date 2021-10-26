@@ -96,21 +96,21 @@ Examples of variables are: InDir, OutDir, CellSize, SettlementsLookup.
 
 Every variable has a type and the available types are:
 ```
-  Obj          For internal use;
-  Boolean      True or False;
-  Integer      Positive or negative whole numbers with no decimal point;
-  Float        Positive or negative numbers with a decimal point;
-  String       Text string;
-  CellSize     Cellsize for rasters;
+  Obj          For internal use.
+  Boolean      True or False.
+  Integer      Positive or negative whole numbers with no decimal point.
+  Float        Positive or negative numbers with a decimal point.
+  String       Text string.
+  CellSize     Cellsize for rasters.
   Extent       Regional extent represented as a list of minx, miny, maxx and
-               maxy coordinates in decimal degrees separated by ",". For example:
-                 3.0,50.0,8.0,54.0;
-  Dir          A directory;
-  File         A File;
+               maxy coordinates in decimal degrees separated by ",". 
+               For example: 3.0,50.0,8.0,54.0
+  Dir          A directory.
+  File         A File.
   Raster       A raster dataset. Valid raster types are: ESRI Grid (read only)
-               and TIF (read/write);
+               and TIF (read/write).
   RasterList   A list of raster datasets, separated by a "|". Valid raster
-               types are: ESRI Grid (read only) and TIF (read/write);
+               types are: ESRI Grid (read only) and TIF (read/write).
   Vector       A vector dataset. Valid vector types are: FileGeodatabase (read
                only) and Shapefile (read/write).
 ```
@@ -213,7 +213,7 @@ concatenated value and which types can be used in a concatenation.
 
 ```
   Name              Can assignd by concatenation    Can used in concatenation
-  ----------------------------------------------------------------------
+  ----------------- ------------------------------- --------------------
   Obj               Yes                             No
   Boolean           No                              No
   Integer           No                              Yes
@@ -239,7 +239,7 @@ The following constants are defined:
 
 ```
   Name             Type       Python Value
-  -----------------------------------------------------------
+  ---------------- ---------- -------------------------------
   True             Boolean    True
   False            Boolean    False
   UserName         String     Windows username

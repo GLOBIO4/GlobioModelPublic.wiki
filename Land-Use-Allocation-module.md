@@ -44,16 +44,19 @@ of the module.
 The Land-use Allocation module uses the following input datasets.
 ```
   Type                              Description
-  --------------------------------- ------------------------------------------------------------------------------------------
+  --------------------------------- -----------------------------------------------------------
   Regions                           Raster with regions.
   Land-cover                        Raster with land-cover.
   Land-use                          Raster with land-use.
   Not-allocatable areas             Raster with areas which can not be allocated.
-  Reduce factor of protected area   Raster with the factor with which the suitability will be reduced in protected areas.
+  Reduce factor of protected area   Raster with the factor with which the suitability will 
+                                    be reduced in protected areas.
   Suitabilities                     Rasters with suitability for the land-use types to allocate.
-  Land-use claims                   File with the claim areas in km^2^ per region of the land-use types to allocate.
-  Land-use claims lookup            File with the translation of the land-use class in the claim file to the land-use types.
-  Cell Areas                        Raster with the cell area in km^2^.
+  Land-use claims                   File with the claim areas in km2 per region of the 
+                                    land-use types to allocate.
+  Land-use claims lookup            File with the translation of the land-use class in the 
+                                    claim file to the land-use types.
+  Cell Areas                        Raster with the cell area in km2.
 ```
 The rasters with the reduce factor of protected areas and the cell areas
 and the land-use claims lookup file are optional. When no cell areas
@@ -70,7 +73,7 @@ requirements.
   Not-allocatable areas             Integer, 0 = allocatable, 1 = not-allocatable
   Reduce factor of protected area   Floating point, 0.0 (highly protected) to 1.0 (not protected)
   Suitabilities                     Floating point, 0.0 (not suitable) to 1.0 (highly suitable)
-  Cell Areas                        Floating point, \> 0.0
+  Cell Areas                        Floating point, > 0.0
 ```
 The land-use claims file should be a CSV file with at least the
 following fields.
@@ -79,7 +82,7 @@ following fields.
   ---------- ------------------------
   Region     Region code.
   Land-use   Land-use code or name.
-  Area       Claim area in km^2^.
+  Area       Claim area in km2.
 ```
 Example:
 
@@ -144,7 +147,7 @@ command *globio4.*
 ## Definition of the module
 
 The Land-use Allocation module is defined in the configuration file
-LanduseAllocation.glo located in the Config directory. Unlike the GLOBIO
+*LanduseAllocation.glo* located in the Config directory. Unlike the GLOBIO
 4 modules, by default this file in not already included.
 
 ## Including the module in your script
@@ -193,6 +196,7 @@ CalcDiscreteLanduseAllocation(
           OUT FILE OutRegionLandcoverAreasFileName,
           OUT FILE OutRegionLanduseAreasFileName,
           OUT RASTER OutAllocatedLanduse)
+```
 
 With the following parameters:
 
@@ -360,18 +364,18 @@ Optional: Calculate areas.
 During the development of the Land-use Allocation module various test
 runs are made. For these runs the following input data is used:
 ```
-Name            Dataset                                                              Source
---------------- -------------------------------------------------------------------- -----
-Land-cover      ESACCI-LC-L4-LCCS-Map-300m-P5Y-2010-v1.6.1.tif                       ESA
-                http://maps.elie.ucl.ac.be/CCI/viewer/
-Region          IMAGEregions.gdb\\ImageRegions27_5min                                PBL
-Livestock       glbctd1t0503m                                                        FAO
-                http://www.fao.org/ag/AGAinfo/resources/en/glw/GLW_dens.html
-Traveltime      acc_50k                                                              JRC
-                http://forobs.jrc.ec.europa.eu/products/gam/download.php
-Protected areas WDPA_Jan2017_Public.gdb\\WDPA_poly_Jan2017                           WDPA
-                http://www.wdpa.org/
-Land-use claims ssp2_2050_claims_and_restclaims.xlsx                                 PBL
+Name               Dataset                                                              Source
+------------------ -------------------------------------------------------------------- -----
+Land-cover         ESACCI-LC-L4-LCCS-Map-300m-P5Y-2010-v1.6.1.tif                       ESA
+                   http://maps.elie.ucl.ac.be/CCI/viewer/
+Region             IMAGEregions.gdb\\ImageRegions27_5min                                PBL
+Livestock          glbctd1t0503m                                                        FAO
+                   http://www.fao.org/ag/AGAinfo/resources/en/glw/GLW_dens.html
+Traveltime         acc_50k                                                              JRC
+                   http://forobs.jrc.ec.europa.eu/products/gam/download.php
+Protected areas    WDPA_Jan2017_Public.gdb\\WDPA_poly_Jan2017                           WDPA
+                   http://www.wdpa.org/
+Land-use claims    ssp2_2050_claims_and_restclaims.xlsx                                 PBL
 ```
 Many of these datasets are pre-processed before they are used as input.
 In most cases the pre-processing included resampling and resize the
@@ -465,7 +469,7 @@ used.
 
 ## Example configuration script
 
-Next listing show an example configuration script for a global run at 10
+Next listing shows an example configuration script for a global run at 10
 arcsecond resolution.
 ```
 #-------------------------------------------------------------------------------
@@ -581,7 +585,6 @@ END_RUN
 #-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 RUN Calculations()
-```
 ```
 ## Performance and memory usage
 

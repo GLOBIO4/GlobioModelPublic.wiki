@@ -9,6 +9,6 @@
 - [Terrestrial module](Terrestrial-module)
 - [Aquatic module](Aquatic-module)
 - [Land Use Allocation module](Land-Use-Allocation-module)
-- [Installation](Installation-Guide)
+- [Installation Guide](Installation-Guide)
 
 

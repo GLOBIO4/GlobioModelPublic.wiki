@@ -467,217 +467,140 @@ used.
 
 Next listing show an example configuration script for a global run at 10
 arcsecond resolution.
+```
+#-------------------------------------------------------------------------------
+# RUN_LANDUSEALLOCATION_10SEC.GLO
+#-------------------------------------------------------------------------------
 
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-\@ RUN_LANDUSEALLOCATION_10SEC.GLO
-
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-\@ Include landuse allocation module.
-
+# Include landuse allocation module.
 INCLUDE LanduseAllocation.glo
 
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
+#-------------------------------------------------------------------------------
 BEGIN_RUN Calculations()
 
-\@ Set output directory.
-
-Outdir =
-G:\\Data\\Globio4LA\\data\\out\\v405\\10sec_wrld\\landalloc_20170303
-
-\@ Save temporary data?
-
-SaveTmpData = False
-
-\@ Set region and resolution.
-
-Extent = wrld
-
-CellSize = 10sec
-
-\@ Set output raster.
-
-RASTER OutAllocatedLanduse = \$OutDir;\\landuse_alloc.tif
-
-\@ Set input directory versions.
-
-STRING LcRefVersion = 20170116
-
-STRING RegionRefVersion = 20170116
-
-STRING PARefVersion = 20170118
-
-STRING SuitRefVersion = 20170116
-
-STRING ClaimRefVersion = 20161214
-
-\@ Set input directories.
-
-DIR LcDir =
-G:\\Data\\Globio4LA\\data\\referentie\\v405\\30sec_wrld\\in\_\$LcRefVersion;
-
-DIR RegionDir =
-G:\\Data\\Globio4LA\\data\\referentie\\v405\\30sec_wrld\\in\_\$RegionRefVersion;
-
-DIR ClaimDir =
-G:\\Data\\Globio4LA\\data\\referentie\\v405\\lookup\\in\_\$ClaimRefVersion;
-
-DIR SuitDir =
-G:\\Data\\Globio4LA\\data\\referentie\\v405\\30sec_wrld\\suit\_\$SuitRefVersion;
-
-DIR LuDirDir = \$SuitDir;
-
-DIR NotAllocDir = \$SuitDir;
-
-DIR PaDirDir = \$RegionDir;
-
-\@ Set other input parameters.
-
-STRING LanduseCodes = 1\|2\|3\|4\|5\|6
-
-STRING LanduseNames = urban\|crop\|pasture\|forestry\|secondary
-vegetation\|undefined
-
-STRING LandusePriorityCodes = 1\|2\|3\|4
-
-RASTER Landcover = \$LcDir;\\esa_lc_2010.tif
-
-RASTER Regions = \$RegionDir;\\imgregions27.tif
-
-STRING RegionFilter = NONE
-
-STRING RegionExcudeFilter = NONE
-
-RASTER Landuse = \$LuDirDir;\\landcover_landuse.tif
-
-STRING LanduseReplaceCodes = 1\|2\|3\|4
-
-STRING LanduseReplaceWithCode = 5
-
-STRING LanduseUndefinedCode = 6
-
-RASTER NotAllocatableAreas = \$NotAllocDir;\\not_allocatable_areas.tif
-
-RASTER PAReduceFactor = \$PaDirDir;\\pa_reduce_factor.tif
-
-STRING SuitRasterCodes = 1\|2\|3\|4
-
-RASTERLIST SuitRasterNames =
-\$SuitDir;\\suit_urban.tif\|\$SuitDir;\\suit_crop.tif\|\$SuitDir;\\suit_pasture.tif\|\$SuitDir;\\suit_forestry.tif
-
-FILE ClaimFileName = \$ClaimDir;\\Claims_2050.csv
-
-STRING ClaimLanduseFieldName = AggLUClass
-
-STRING ClaimRegionFieldName = IMGREGCD
-
-STRING ClaimAreaFieldName = totalArea
-
-FILE ClaimLookup = \$ClaimDir;\\LanduseClassToLanduseType.csv
-
-STRING ClaimAreaMultiplierLanduseCodes = NONE
-
-STRING ClaimAreaMultipliers = NONE
-
-RASTER CellAreas = NONE
-
-BOOLEAN AddNoiseFlag = True
-
-\@ Set output files/raster.
-
-FILE OutRegionAreasFileName = \$OutDir;\\regio_areas.csv
-
-FILE OutRegionLandcoverAreasFileName =
-\$OutDir;\\regio_landcover_areas.csv
-
-FILE OutRegionLanduseAreasFileName = \$OutDir;\\regio_landuse_areas.csv
-
-RASTER TerrestrialMSA = \$OutDir;\\landuse_alloc.tif
-
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-\@ Start running.
-
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-RUN_MODULE CalcDiscreteLanduseAllocation(
-
-\$Extent,\$CellSize,
-
-\$LanduseCodes,\$LanduseNames,
-
-\$LandusePriorityCodes,
-
-\$Landcover,
-
-\$Regions,
-
-\$RegionFilter,\$RegionExcudeFilter,
-
-\$Landuse,
-
-\$LanduseReplaceCodes,
-
-\$LanduseReplaceWithCode,\$LanduseUndefinedCode,
-
-\$NotAllocatableAreas,
-
-\$PAReduceFactor,
-
-\$SuitRasterCodes,\$SuitRasterNames,
-
-\$ClaimFileName,\$ClaimLanduseFieldName,
-
-\$ClaimRegionFieldName,\$ClaimAreaFieldName,
-
-\$ClaimLookup,
-
-\$ClaimAreaMultiplierLanduseCodes,
-
-\$ClaimAreaMultipliers,
-
-\$CellAreas,
-
-\$AddNoiseFlag,
-
-\$OutRegionAreasFileName,
-
-\$OutRegionLandcoverAreasFileName,
-
-\$OutRegionLanduseAreasFileName,
-
-\$OutAllocatedLanduse)
+  # Set output directory.
+  Outdir = G:\Data\Globio4LA\data\out\v405\10sec_wrld\landalloc_20170303
+
+  # Save temporary data? 
+  SaveTmpData = False
+
+  # Set region and resolution.
+  Extent = wrld
+  CellSize = 10sec
+
+  # Set output raster.
+  RASTER OutAllocatedLanduse = $OutDir;\landuse_alloc.tif
+
+  # Set input directory versions.
+  STRING LcRefVersion = 20170116
+  STRING RegionRefVersion = 20170116
+  STRING PARefVersion = 20170118
+  STRING SuitRefVersion = 20170116
+  STRING ClaimRefVersion = 20161214
+
+  # Set input directories.
+  DIR LcDir = G:\Data\Globio4LA\data\referentie\v405\30sec_wrld\in_$LcRefVersion;
+  DIR RegionDir = G:\Data\Globio4LA\data\referentie\v405\30sec_wrld\in_$RegionRefVersion;
+  DIR ClaimDir = G:\Data\Globio4LA\data\referentie\v405\lookup\in_$ClaimRefVersion;
+  DIR SuitDir = G:\Data\Globio4LA\data\referentie\v405\30sec_wrld\suit_$SuitRefVersion;
+  DIR LuDirDir = $SuitDir;
+  DIR NotAllocDir = $SuitDir;
+  DIR PaDirDir = $RegionDir;
+
+  # Set other input parameters.
+  STRING LanduseCodes = 1|2|3|4|5|6
+  STRING LanduseNames = urban|crop|pasture|forestry|secondary vegetation|undefined
+  STRING LandusePriorityCodes = 1|2|3|4
+
+  RASTER Landcover = $LcDir;\esa_lc_2010.tif
+
+  RASTER Regions = $RegionDir;\imgregions27.tif
+  STRING RegionFilter = NONE
+  STRING RegionExcudeFilter = NONE
+
+  RASTER Landuse = $LuDirDir;\landcover_landuse.tif
+  STRING LanduseReplaceCodes = 1|2|3|4
+  STRING LanduseReplaceWithCode = 5
+  STRING LanduseUndefinedCode = 6
+
+  RASTER NotAllocatableAreas = $NotAllocDir;\not_allocatable_areas.tif
+  RASTER PAReduceFactor = $PaDirDir;\pa_reduce_factor.tif
+
+  STRING SuitRasterCodes = 1|2|3|4
+  RASTERLIST SuitRasterNames = $SuitDir;\suit_urban.tif|$SuitDir;\suit_crop.tif|$SuitDir;\suit_pasture.tif|$SuitDir;\suit_forestry.tif
+
+  FILE ClaimFileName = $ClaimDir;\Claims_2050.csv
+  STRING ClaimLanduseFieldName = AggLUClass
+  STRING ClaimRegionFieldName = IMGREGCD
+  STRING ClaimAreaFieldName = totalArea
+  FILE ClaimLookup = $ClaimDir;\LanduseClassToLanduseType.csv
+
+  STRING ClaimAreaMultiplierLanduseCodes = NONE
+  STRING ClaimAreaMultipliers = NONE
+
+  RASTER CellAreas = NONE
+  BOOLEAN AddNoiseFlag = True
+
+  # Set output files/raster.
+  FILE OutRegionAreasFileName = $OutDir;\regio_areas.csv
+  FILE OutRegionLandcoverAreasFileName = $OutDir;\regio_landcover_areas.csv
+  FILE OutRegionLanduseAreasFileName = $OutDir;\regio_landuse_areas.csv
+  RASTER TerrestrialMSA = $OutDir;\landuse_alloc.tif
+
+  #-------------------------------------------------------------------------------
+  # Start running.
+  #-------------------------------------------------------------------------------
+
+  RUN_MODULE CalcDiscreteLanduseAllocation(
+                  $Extent,$CellSize,
+                  $LanduseCodes,$LanduseNames,
+                  $LandusePriorityCodes,
+                  $Landcover,
+                  $Regions,
+                  $RegionFilter,$RegionExcudeFilter,
+                  $Landuse,
+                  $LanduseReplaceCodes,
+                  $LanduseReplaceWithCode,$LanduseUndefinedCode,
+                  $NotAllocatableAreas,
+                  $PAReduceFactor,
+                  $SuitRasterCodes,$SuitRasterNames,
+                  $ClaimFileName,$ClaimLanduseFieldName,
+                  $ClaimRegionFieldName,$ClaimAreaFieldName,
+                  $ClaimLookup,
+                  $ClaimAreaMultiplierLanduseCodes,
+                  $ClaimAreaMultipliers,
+                  $CellAreas,
+                  $AddNoiseFlag,
+                  $OutRegionAreasFileName,
+                  $OutRegionLandcoverAreasFileName,
+                  $OutRegionLanduseAreasFileName,
+                  $OutAllocatedLanduse)
 
 END_RUN
 
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
-@\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
-
+#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 RUN Calculations()
-
+```
+```
 ## Performance and memory usage
 
 Test runs are done on different computers and for different regions and
 resolutions. The following table gives an overview of the execution
 times of some runs and the RAM memory used.
+```
+Resolution Region  Duration   Config 1)  Memory Used   Environment 2)
+---------- ------- ---------- ---------- ------------- --------------
+  10 sec   world   02:35:06   no noise   146 GB        Linux
+  10 sec   world   02:57:23   noise      201 GB        Linux
+  30 sec   world   00:08:43   no noise   24 GB         Linux
+  30 sec   world   00:10:24   noise      28 GB         Linux
+  30 sec   eu      00:00:49   no noise   4 GB          Linux
+  30 sec   eu      00:01:25   noise      11 GB         Linux
+  30 sec   world   00:23:11   no noise   14 GB         Windows
+  30 sec   eu      00:02:11   no noise   0.7 GB        Windows
 
-  -------- ------- ---------- ---------- -------- ---------
-  10 sec   world   02:35:06   no noise   146 GB   Linux
-  10 sec   world   02:57:23   noise      201 GB   Linux
-  30 sec   world   00:08:43   no noise   24 GB    Linux
-  30 sec   world   00:10:24   noise      28 GB    Linux
-  30 sec   eu      00:00:49   no noise   4 GB     Linux
-  30 sec   eu      00:01:25   noise      11 GB    Linux
-  30 sec   world   00:23:11   no noise   14 GB    Windows
-  30 sec   eu      00:02:11   no noise   0.7 GB   Windows
-  -------- ------- ---------- ---------- -------- ---------
-
-1\) no noise = no semi-random noise is used; noise = semi-random noise
-is used.
-
-2\) Linux = a Linux server with an Intel Xeno processor and 256 GB RAM;
-Windows = a Windows 7 VMWare Virtual Machine on a host with an Intel i7
-processor and with 24 GB RAM.
+1) no noise = no semi-random noise is used; noise = semi-random noise is used.
+2) Linux = a Linux server with an Intel Xeno processor and 256 GB RAM;
+   Windows = a Windows 7 VMWare Virtual Machine on a host with an Intel i7 processor and 24 GB RAM.
+```

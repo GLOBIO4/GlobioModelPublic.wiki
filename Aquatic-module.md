@@ -166,6 +166,15 @@ data for the Aquatic module. The following files are present:
 - GLOBIO_AquaticStreamflow30sec
   - Creates a 30sec raster with downscaled (pcr-globwb) streamflow discharge.
 
+## Directory - Scripts
+
+The directory \\Calculations contains the following files of the Aquatic module:
+
+- Run_Aquatic_All.glo
+  - Executes a full run of the aquatic part of GLOBIO.
+- Run_Aquatic_Preprocessing_All.glo
+  - Executes a full run of the aquatic preprocessing part of GLOBIO.
+
 ## Directory - Workers
 
 The directory \\Workers contains Python modules which are mainly used by

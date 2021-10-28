@@ -11,7 +11,7 @@ globio4
 
 You should see a message like this (date and versions may differ):
 
-![Commandline window](/images/command1.png)
+![Commandline window](images/command1.png)
 
 # Command line options
 

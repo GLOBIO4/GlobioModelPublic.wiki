@@ -21,7 +21,7 @@ The Discrete Land-use Allocation module is implemented as a
 pre-processing module of GLOBIO 4 and can be run in the GLOBIO 4
 framework.
 
-## Land-use types
+# Data needs
 
 The Land-use Allocation module is developed to be highly flexible
 regarding to the input it needs. During the development process the
@@ -38,8 +38,6 @@ following land-use types were used.
 ```
 Which land-use types to use can be specified in the configuration file
 of the module.
-
-# Data needs
 
 The Land-use Allocation module uses the following input datasets.
 ```

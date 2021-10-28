@@ -136,6 +136,24 @@ datasets.
 
 Calculating the various summarized cell areas is optional.
 
+# Module folder description
+
+## Directory - Calculations
+
+The directory \\Calculations contains the following files of the Land Use Allocation module:
+- GLOBIO_CalcDiscreteLanduseAllocation.py
+  - Calculates the discrete land-use allocation.
+
+## Directory - LandAllocation
+
+The directory \\LandAllocation contains additional Python modules used
+for the Discrete Land-use Allocation calculation. The following Python
+modules are present:
+- ClaimFile.py
+  - A class for reading land-use claim files.
+- LanduseType.py
+  - A class for storing land-use type information.
+
 # Running the module
 
 After installing GLOBIO 4 (see the Installation Guide) the Land-use

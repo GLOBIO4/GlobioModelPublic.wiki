@@ -59,73 +59,8 @@ The Windows bat-file to run a python script with arcpy.
 ## Directory - Calculations
 
 The directory \\Calculations contains the GLOBIO_ files with the GLOBIO
-4 calculations. The following files are present:
+4 calculations. The following files common files are present:
 
-
-- GLOBIO_CalcAquaticAAPFD.py
-  - Calculates the Ammended Annual Proportional Flow Deviation.
-- GLOBIO_CalcAquaticFRHLU.py
-  - Calculates the anthropogenic landuse fractions in upstream catchments (FRHLU).
-- GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
-  - Calculates the AAPFD MSA for floodplains..
-- GLOBIO_CalcAquaticFloodplainMSA.py
-  - Calculates the aquatic MSA for floodplains.
-- GLOBIO_CalcAquaticLakeDeepMSA.py
-  - Calculates the aquatic MSA for deep lakes.
-- GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
-  - Calculates the concentration cyano bacteria in lakes and reservoirs.
-- GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
-  - Calculates the median surface water temperature across months in lakes and reservoirs.
-- GLOBIO_CalcAquaticLakeShallowMSA.py
-  - Calculates the aquatic MSA for shallow lakes.
-- GLOBIO_CalcAquaticMSA.py
-  - Calculates the total aquatic MSA.
-- GLOBIO_CalcAquaticReservoirMSA.py
-  - Calculates the aquatic MSA for reservoirs.
-- GLOBIO_CalcAquaticRiverAAPFDMSA.py
-  - Calculates the AAPFD MSA for rivers.
-- GLOBIO_CalcAquaticRiverFRHLUMSA.py
-  - Calculates the landuse MSA for rivers.
-- GLOBIO_CalcAquaticRiverFragmentationMSA.py
-  - Calculates the aquatic MSA for river fragmentation.
-- GLOBIO_CalcAquaticRiverMSA.py
-  - Calculates the aquatic MSA for rivers.
-- GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
-  - Calculates the aquatic landuse MSA for wetlands and floodplains.
-- GLOBIO_CalcAquaticWetlandLossFractions.py
-  - Calculates the fractions of loss and actual wetlands.
-- GLOBIO_CalcAquaticWetlandMSA.py
-  - Calculates the aquatic MSA for wetlands.
-- GLOBIO_CalcClimateChangeMSA.py
-  - Calculates the MSA impact of an increase in global mean temperature induced by climate change.
-- GLOBIO_CalcDiscreteLanduseAllocation.py
-  - Calculates the discrete land-use allocation.
-- GLOBIO_CalcDominantLanduse.py
-  - Calculates dominant land-use.
-- GLOBIO_CalcHumanEncroachmentMSA.py
-  - Calculates the MSA impact of human encroachment, facilitated through access provided by land-use.
-- GLOBIO_CalcHumanEncroachmentMSA_V2.py
-  - Calculates the MSA impact of human encroachment, facilitated through access provided by land-use. This version uses settlement shapefiles as input.
-- GLOBIO_CalcHumanEncroachmentMSA_V3.py
-  - Calculates the MSA impact of human encroachment, facilitated through access provided by land-use. In this version the formula are updated.
-- GLOBIO_CalcInfraDisturbanceMSA.py
-  - Calculates the MSA impact of the disturbance of natural habitat through the proximity of infrastructure.
-- GLOBIO_CalcInfraFragmentationMSA.py
-  - Calculates the MSA impact of the fragmentation of natural habitat by both land-use and infrastructure;
-- GLOBIO_CalcLanduseBiomesMSA.py
-  - Calculates the MSA impact of eradication or modification of natural habitat through land-use. Uses a one-to-one lookup file.
-- GLOBIO_CalcLanduseMSA.py
-  - Calculates the MSA impact of eradication or modification of natural habitat through land-use. Uses a one-to-one lookup file.
-- GLOBIO_CalcNaturalLanduse.py
-  - Calculates natural land-use.
-- GLOBIO_CalcNDepositionMSA.py
-  - Calculates the MSA impact of eutrophication induced by atmospheric nitrogen deposition.
-- GLOBIO_CalcSettlements.py
-  - Calculates settlements landuse.
-- GLOBIO_CalcSettlementDistance.py
-  - Calculates the nearest distance to settlements.
-- GLOBIO_CalcTerrestrialMSA.py
-  - Calculates the overall MSA impact.
 - GLOBIO_CompareRasters.py
   - Compares two rasters and calculates the differences. This module can be used to compare a raster to its reference to check if changes in the code has no effect on the results.
 - GLOBIO_ZonalMean.py
@@ -174,8 +109,6 @@ The following GLOBIO configuration files are present:
 
 The directory \\Core contains the core Python modules. The following
 Python modules are present:
-
-
 - AppUtils.py
   - General application utility methods.
 - CSVFile.py
@@ -232,64 +165,16 @@ Python modules are present:
 ## Directory - LandAllocation
 
 The directory \\LandAllocation contains additional Python modules used
-for the Discrete Land-use Allocation calculation. The following Python
-modules are present:
-- ClaimFile.py
-  - A class for reading land-use claim files.
-- LanduseType.py
-  - A class for storing land-use type information.
+for the Discrete Land-use Allocation calculation.
 
 ## Directory - Preprocessing
 
 The directory \\Preprocessing contains Python modules for creating input
-data for the Aquatic module. The following configuration files are
-present:
-- GLOBIO_AquaticConnectedRivers.py
-  - Converts connected riversegments to rivers (multi-lines).
-- GLOBIO_AquaticConvert.py
-  - Performs several conversion actions.
-- GLOBIO_AquaticDrainageToRivers.py
-  - Extracts riversegments based on a discharge threshold.
-- GLOBIO_AquaticDrainageToRivers_V2.py
-  - Extracts riversegments based on a discharge threshold.
-- GLOBIO_AquaticFractions.py
-  - Merges watertype fractions from different sources to one set of watertype fractions.
-- GLOBIO_AquaticFragmentationDamDensity.py
-  - Calculates the damdensity as an indicator for river fragmentation.
-- GLOBIO_AquaticFragmentationFragmentLength.py
-  - Calculates the river fragment length as an indicator for river fragmentation.
-- GLOBIO_AquaticFragmentationRCI.py
-  - Calculates the River Connectivity Index (RCI) as an indicator for river fragmentation.
-- GLOBIO_AquaticLakeReservoirFractions.py
-  - Calculates fractions for lakes and reservoirs.
-- GLOBIO_AquaticRiverFractions.py
-  - Calculates fractions for rivers.
-- GLOBIO_AquaticRiverFractions_V2.py
-  - Calculates fractions for rivers.
-- GLOBIO_AquaticRiverFragments.py
-  - Creates river fragments (i.e. parts separated by dams) from river segments.
-- GLOBIO_AquaticSplitRivers.py
-  - Splits river segments at (nearby) dams.
-- GLOBIO_AquaticStreamflow30sec
-  - Creates a 30sec raster with downscaled (pcr-globwb) streamflow discharge.
+data for the Aquatic module.
 
 ## Directory - Scripts
 
-The directory \\Scripts contains some example GLOBIO run scripts. The
-following configuration files are present:
-
-- Run_LanduseAllocation_eu.glo
-  - Calculates the discrete land-use allocation for Europe.
-- Run_LanduseAllocation_wrld.glo
-  - Calculates the global discrete land-use allocation.
-- Run_All.glo
-  - Executes a full run of the terrestric part of GLOBIO.
-- Run_Aquatic_All.glo
-  - Executes a full run of the aquatic part of GLOBIO.
-- Run_Aquatic_Preprocessing_All.glo
-  - Executes a full run of the aquatic preprocessing part of GLOBIO.
-- Settlements.glo
-  - Calculates the settlements land-use.
+The directory \\Scripts contains some example GLOBIO run scripts.
 
 ## Directory - Suitability
 
@@ -302,24 +187,7 @@ Several scripts which use ESRI ArcPy so an ArcGIS license is required.
 
 The directory \\Workers contains Python modules which are mainly used by
 the pre-processing modules and implement WorkerBase derivatives for
-doing multiprocessing calculations. The following configuration files
-are present:
-- AquaticConnectedRivers.py
-  - Converts connected riversegments to rivers (multi-lines).
-- AquaticDrainageToRivers.py
-  - Extracts riversegments based on a discharge threshold.
-- AquaticFragmentationFragmentLength.py
-  - Calculates the river fragment length as an indicator for river fragmentation.
-- AquaticFragmentationRCI.py
-  - Calculates the River Connectivity Index (RCI) as an indicator for river fragmentation.
-- AquaticLakeReservoirFractions.py
-  - Calculates fractions for lakes and reservoirs.
-- AquaticRiverFractions.py
-  - Calculates fractions for rivers.
-- AquaticRiverFragments.py
-  - Creates river fragments (i.e. parts separated by dams) from river segments.
-- RasterFunc.py
-  - Miscellaneous multiprocessing raster functions.
+doing multiprocessing calculations.
 
 ## Directory - Test
 

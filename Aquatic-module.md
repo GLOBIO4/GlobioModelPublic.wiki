@@ -1,4 +1,4 @@
-# Introduction
+# Description
 
 The Aquatic module is implemented as different separate submodules of
 GLOBIO 4 and can be run in the GLOBIO 4 framework. The Aquatic module
@@ -50,7 +50,7 @@ where the corresponding watertypes have a fraction which is greater than
 When combining intermediate MSA rasters of different watertypes the
 final MSA is calculated by weighting the seperate MSA by fraction.
 
-# Input datasets
+# Data needs
 
 The Aquatic module uses the following input datasets.
 
@@ -81,7 +81,7 @@ The Aquatic module uses the following input datasets.
 Most of these input dataset can be create using the various
 preprocessing modules.
 
-# Output datasets
+# Outputs
 
 The Aquatic module will calculate the following output datasets.
 

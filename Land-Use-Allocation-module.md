@@ -154,6 +154,13 @@ modules are present:
 - LanduseType.py
   - A class for storing land-use type information.
 
+The directory \\Calculations contains the following files of the Land Use Allocation module:
+
+- Run_LanduseAllocation_eu.glo
+  - Calculates the discrete land-use allocation for Europe.
+- Run_LanduseAllocation_wrld.glo
+  - Calculates the global discrete land-use allocation.
+
 # Running the module
 
 After installing GLOBIO 4 (see the Installation Guide) the Land-use

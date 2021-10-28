@@ -144,6 +144,13 @@ The directory \\Calculations contains the following files of the Land Use Alloca
 - GLOBIO_CalcDiscreteLanduseAllocation.py
   - Calculates the discrete land-use allocation.
 
+## Directory - Config
+
+The directory \\Config contains the following files of the Land Use Allocation module:
+
+- LanduseAllocation.glo
+  - Defines the land-use allocation module.
+
 ## Directory - LandAllocation
 
 The directory \\LandAllocation contains additional Python modules used
@@ -154,7 +161,9 @@ modules are present:
 - LanduseType.py
   - A class for storing land-use type information.
 
-The directory \\Calculations contains the following files of the Land Use Allocation module:
+## Directory - Scripts
+
+The directory \\Scripts contains the following files of the Land Use Allocation module:
 
 - Run_LanduseAllocation_eu.glo
   - Calculates the discrete land-use allocation for Europe.

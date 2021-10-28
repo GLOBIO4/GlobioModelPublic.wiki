@@ -133,6 +133,15 @@ The directory \\Calculations contains the following files of the Aquatic module:
 - GLOBIO_CalcAquaticWetlandLossFractions.py
   - Calculates the fractions of loss and actual wetlands.
 
+## Directory - Config
+
+The directory \\Config contains the following files of the Aquatic module:
+
+- Globio_Aquatic.glo
+  - Defines the predefined Aquatic calculation modules.
+- Globio_Aquatic_Preprocessing.glo
+  - Defines the predefined Aquatic preprocessing modules.
+
 ## Directory - Preprocessing
 
 The directory \\Preprocessing contains Python modules for creating input
@@ -168,7 +177,7 @@ data for the Aquatic module. The following files are present:
 
 ## Directory - Scripts
 
-The directory \\Calculations contains the following files of the Aquatic module:
+The directory \\Scripts contains the following files of the Aquatic module:
 
 - Run_Aquatic_All.glo
   - Executes a full run of the aquatic part of GLOBIO.

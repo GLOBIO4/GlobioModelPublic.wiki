@@ -93,6 +93,101 @@ The Aquatic module will calculate the following output datasets.
 When calculating the output data sets various intermediate data sets are
 created.
 
+
+# Module folder description
+
+## Directory - Calculations
+
+The directory \\Calculations contains the following files of the Aquatic module:
+
+- GLOBIO_CalcAquaticAAPFD.py
+  - Calculates the Ammended Annual Proportional Flow Deviation.
+- GLOBIO_CalcAquaticFRHLU.py
+  - Calculates the anthropogenic landuse fractions in upstream catchments (FRHLU).
+- GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
+  - Calculates the AAPFD MSA for floodplains..
+- GLOBIO_CalcAquaticFloodplainMSA.py
+  - Calculates the aquatic MSA for floodplains.
+- GLOBIO_CalcAquaticLakeDeepMSA.py
+  - Calculates the aquatic MSA for deep lakes.
+- GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
+  - Calculates the concentration cyano bacteria in lakes and reservoirs.
+- GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
+  - Calculates the median surface water temperature across months in lakes and reservoirs.
+- GLOBIO_CalcAquaticLakeShallowMSA.py
+  - Calculates the aquatic MSA for shallow lakes.
+- GLOBIO_CalcAquaticMSA.py
+  - Calculates the total aquatic MSA.
+- GLOBIO_CalcAquaticReservoirMSA.py
+  - Calculates the aquatic MSA for reservoirs.
+- GLOBIO_CalcAquaticRiverAAPFDMSA.py
+  - Calculates the AAPFD MSA for rivers.
+- GLOBIO_CalcAquaticRiverFRHLUMSA.py
+  - Calculates the landuse MSA for rivers.
+- GLOBIO_CalcAquaticRiverFragmentationMSA.py
+  - Calculates the aquatic MSA for river fragmentation.
+- GLOBIO_CalcAquaticRiverMSA.py
+  - Calculates the aquatic MSA for rivers.
+- GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
+  - Calculates the aquatic landuse MSA for wetlands and floodplains.
+- GLOBIO_CalcAquaticWetlandLossFractions.py
+  - Calculates the fractions of loss and actual wetlands.
+
+## Directory - Preprocessing
+
+The directory \\Preprocessing contains Python modules for creating input
+data for the Aquatic module. The following files are present:
+- GLOBIO_AquaticConnectedRivers.py
+  - Converts connected riversegments to rivers (multi-lines).
+- GLOBIO_AquaticConvert.py
+  - Performs several conversion actions.
+- GLOBIO_AquaticDrainageToRivers.py
+  - Extracts riversegments based on a discharge threshold.
+- GLOBIO_AquaticDrainageToRivers_V2.py
+  - Extracts riversegments based on a discharge threshold.
+- GLOBIO_AquaticFractions.py
+  - Merges watertype fractions from different sources to one set of watertype fractions.
+- GLOBIO_AquaticFragmentationDamDensity.py
+  - Calculates the damdensity as an indicator for river fragmentation.
+- GLOBIO_AquaticFragmentationFragmentLength.py
+  - Calculates the river fragment length as an indicator for river fragmentation.
+- GLOBIO_AquaticFragmentationRCI.py
+  - Calculates the River Connectivity Index (RCI) as an indicator for river fragmentation.
+- GLOBIO_AquaticLakeReservoirFractions.py
+  - Calculates fractions for lakes and reservoirs.
+- GLOBIO_AquaticRiverFractions.py
+  - Calculates fractions for rivers.
+- GLOBIO_AquaticRiverFractions_V2.py
+  - Calculates fractions for rivers.
+- GLOBIO_AquaticRiverFragments.py
+  - Creates river fragments (i.e. parts separated by dams) from river segments.
+- GLOBIO_AquaticSplitRivers.py
+  - Splits river segments at (nearby) dams.
+- GLOBIO_AquaticStreamflow30sec
+  - Creates a 30sec raster with downscaled (pcr-globwb) streamflow discharge.
+
+## Directory - Workers
+
+The directory \\Workers contains Python modules which are mainly used by
+the pre-processing modules and implement WorkerBase derivatives for
+doing multiprocessing calculations. The following files are present:
+- AquaticConnectedRivers.py
+  - Converts connected riversegments to rivers (multi-lines).
+- AquaticDrainageToRivers.py
+  - Extracts riversegments based on a discharge threshold.
+- AquaticFragmentationFragmentLength.py
+  - Calculates the river fragment length as an indicator for river fragmentation.
+- AquaticFragmentationRCI.py
+  - Calculates the River Connectivity Index (RCI) as an indicator for river fragmentation.
+- AquaticLakeReservoirFractions.py
+  - Calculates fractions for lakes and reservoirs.
+- AquaticRiverFractions.py
+  - Calculates fractions for rivers.
+- AquaticRiverFragments.py
+  - Creates river fragments (i.e. parts separated by dams) from river segments.
+- RasterFunc.py
+  - Miscellaneous multiprocessing raster functions.
+
 # Preprocessing
 
 To prepare the input data for the various submodules the following

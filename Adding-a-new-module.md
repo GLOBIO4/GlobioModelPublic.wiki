@@ -1,4 +1,4 @@
-# Adding a new GLOBIO calculation
+# Creating a new calculation
 
 In GLOBIO 4 every calculation is programmed as a class. The class
 should be derived from the base class "CalculationBase". The main method

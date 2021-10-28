@@ -57,3 +57,12 @@ The directory \\Calculations contains the following files of the Terrestrial mod
   - Calculates the nearest distance to settlements.
 - GLOBIO_CalcTerrestrialMSA.py
   - Calculates the overall MSA impact.
+
+## Directory - Scripts
+
+The directory \\Calculations contains the following files of the Terrestrial module:
+
+- Run_All.glo
+  - Executes a full run of the terrestric part of GLOBIO.
+- Settlements.glo
+  - Calculates the settlements land-use.

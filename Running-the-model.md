@@ -11,8 +11,7 @@ globio4
 
 You should see a message like this (date and versions may differ):
 
-![](Pictures/10000000000001E3000000F614C0826C47BFA27C.png){width="12.303cm"
-height="6.265cm"}
+![](/images/command1.png)
 
 # Command line options
 

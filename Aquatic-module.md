@@ -101,10 +101,8 @@ To prepare the input data for the various submodules the following
 preprocessing scripts are created. These scripst are located in the
 */Preprocessing* directory.
 
-![\
-Figure 1: Aquatic Preprocessing
-submodules](Pictures/20000130000071EB00006CD20DD22A13B707CBAB.svm){width="17cm"
-height="16.24cm"}
+![Aquatic Preprocessing submodules](images/aq_schema1.png)
+
 
 ## GLOBIO_AquaticConnectedRivers.py
 ```
@@ -459,6 +457,8 @@ Pseudocode:   Select SC5 <= RMN5:
 
 To create the output data sets the following submodules are created.
 These scripts are located in the */Calculations* directory.
+
+![Aquatic submodules](images/aq_schema2.png)
 
 ## GLOBIO_CalcAquaticAAPFD.py
 ```

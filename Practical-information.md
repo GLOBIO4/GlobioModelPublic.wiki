@@ -221,7 +221,7 @@ passes in the road network.
 
 In GLOBIO in most cases calculations are made on global scale. Previous
 versions of GLOBIO uses a resolution of 30 arc minutes and land-use
-fractions. In GLOBIO 4.0 it\'s possible to use high resolution input
+fractions. In GLOBIO 4 it\'s possible to use high resolution input
 data. On global scale the impact calculations are successfully tested
 with a raster resolution of 30 arc seconds.
 

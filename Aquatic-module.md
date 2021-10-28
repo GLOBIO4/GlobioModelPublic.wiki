@@ -7,8 +7,6 @@ environmental pressures. In addition to these submodules several
 preprocessing modules are available to create various input dataset for
 the Aquatic module.
 
-# The module
-
 ## Resolution
 
 The Aquatic module is designed to work with various raster resolutions.

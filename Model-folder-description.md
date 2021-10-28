@@ -59,7 +59,7 @@ The Windows bat-file to run a python script with arcpy.
 ## Directory - Calculations
 
 The directory \\Calculations contains the GLOBIO_ files with the GLOBIO
-4 calculations. The following files common files are present:
+4 calculations. The following common files are present:
 
 - GLOBIO_CompareRasters.py
   - Compares two rasters and calculates the differences. This module can be used to compare a raster to its reference to check if changes in the code has no effect on the results.

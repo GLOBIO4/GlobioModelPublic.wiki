@@ -71,7 +71,7 @@ The Aquatic module uses the following input datasets.
   Land-use                                 Raster with land-use (10 arcsec).
   Catchments                               Raster with catchments.
   River flow directions                    Raster with river flow directions.
-  Water temperatuur per month              Rasters with water temperatuur per month (ÂºC).
+  Water temperatuur per month              Rasters with water temperatuur per month (ºC).
   N concentration                          Raster with N concentration (g/m3).
   P concentration                          Raster with P concentration (g/m3).
 ```

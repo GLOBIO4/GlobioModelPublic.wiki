@@ -265,7 +265,7 @@ Pseudocode:   FRAGLENGTHS = create list with fragment-id and cathment-id.
               for all lengths in FRAGLENGTHS do:
                 Get catchment-id.
                 With catchment-id do:
-                  RCIS = RCIS + fragment length ^ 2 / TOTLENGTHS ^ 2
+                  RCIS = RCIS + fragment length ** 2 / TOTLENGTHS ** 2
 
               for all rci in RCIS do:
                 rci = rci * 100

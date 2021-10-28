@@ -89,21 +89,13 @@ configuration settings. The following Python modules are present:
 - Variables_Config.py
   - Defines the predefined global variables. All these variables are required by the GLOBIO application.
 
-The following GLOBIO configuration files are present:
-- Globio_Aquatic.glo
-  - Defines the predefined Aquatic calculation modules.
-- Globio_Aquatic_Preprocessing.glo
-  - Defines the predefined Aquatic preprocessing modules.
+The following GLOBIO configuration common files are present:
 - Globio_Config.glo
   - Defines additional predefined global variables and sets initial values. The variables defined here are not required by the GLOBIO application. They are used in the defined calculation modules.
 - Globio_ConfigLinux.glo
   - Optional. Defines additional predefined global variables and sets initial values when running under Linux. If this file is not found the default *Globio_Config.glo* file is used.
-- Globio_Modules.glo
-  - Defines the predefined calculation modules.
 - Globio_Utilities.glo
   - Defines the predefined utility modules.
-- LanduseAllocation.glo
-  - Defines the land-use allocation module.
 
 ## Directory - Core
 

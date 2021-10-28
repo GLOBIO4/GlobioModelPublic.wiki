@@ -87,7 +87,7 @@ The Aquatic module will calculate the following output datasets.
   Type                              Description
   --------------------------------- --------------------------------------------------------------------------------------
   Aquatic MSA                       Raster with aquatic MSA.
-  Concentration of cyano bacteria   Raster with the concentration (g ww/m^3^) of cyano bacteria in lakes and reservoirs.
+  Concentration of cyano bacteria   Raster with the concentration (g ww/m3) of cyano bacteria in lakes and reservoirs.
 ```
 
 When calculating the output data sets various intermediate data sets are
@@ -210,7 +210,7 @@ doing multiprocessing calculations. The following files are present:
 
 To prepare the input data for the various submodules the following
 preprocessing scripts are created. These scripst are located in the
-*/Preprocessing* directory.
+*\\Preprocessing* directory.
 
 ![Aquatic Preprocessing submodules](images/aq_schema1.png)
 

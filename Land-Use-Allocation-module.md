@@ -262,7 +262,7 @@ In Windows open a command window and go to the directory where GLOBIO 4
 is installed (for example C:\\Python27\\Globio4). Type the following
 command:
 
-```bash
+```
 cd \Python27\Globio4\Scripts
 ```
 
@@ -271,7 +271,7 @@ file Run_LanduseAllocation.glo in the directory Scripts. Modify the
 paths and other settings to meet your needs. To run the script type the
 following command.
 
-```bash
+```
 globio4 Run_LanduseAllocation.glo
 ```
 

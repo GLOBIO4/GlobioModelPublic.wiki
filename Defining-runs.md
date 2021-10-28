@@ -18,7 +18,7 @@ need knowledge of Python to make configuration files.
 
 An example of a simple configuration file is:
 
-```bash
+```
 # Set output directory.
 Outdir = C:\Temp\Globio4\out_v1
 
@@ -50,12 +50,12 @@ RUN Calculations()
 To start a model run, type the following command in a Windows command
 window:
 
-```bash
+```
 globio4 <filename>
 ```
 For example:
 
-```bash
+```
 globio4 settlements_2016.glo
 ```
 
@@ -275,7 +275,8 @@ Remarks:
 
 To list the actual predefined constants and their values, type the
 following command in a Windows command window:
-```bash
+
+```
 globio4 -doc
 ```
 # Using runs, scenarios and modules
@@ -535,7 +536,7 @@ GLOBIO_CompareRasters
 To list the actual calculations available and their arguments open in
 Windows a command window and type the following command:
 
-```bash
+```
 globio4 -doc
 ```
 

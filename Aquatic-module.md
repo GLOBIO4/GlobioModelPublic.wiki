@@ -476,11 +476,6 @@ Pseudocode:   Select RF > 0.0 or FF > 0.0.
               OUT = SQRT(Sum)
 ```
 
-![\
-Figure 2: Aquatic
-submodules](Pictures/2000018D00006EE900007A6E2D145E00F79A449C.svm){width="17cm"
-height="18.766cm"}
-
 ## GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
 ```
 Description:  Calculates the AAPFD MSA for floodplains.
@@ -825,7 +820,7 @@ In Linux open a terminal window and go to the directory where GLOBIO 4
 is installed (for example /Globio4/src/Globio). Type the following
 command:
 
-```bash
+```
 cd /Globio4/src/Globio
 ```
 
@@ -838,7 +833,7 @@ file *Run_Aquatic_All.glo* in the directory *Scripts*. Modify the paths
 and other settings to meet your needs. To run the script type the
 following command.
 
-```bash
+```
 globio Run_Aquatic_All.glo
 ```
 

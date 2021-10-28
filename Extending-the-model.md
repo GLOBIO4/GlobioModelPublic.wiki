@@ -32,31 +32,31 @@ this file indicates the directory is a Python package.
 The GLOBIO main directory contains the command file to run GLOBIO 4. The
 following file is present:
 
-```bash
+```
 globio4.bat
 ```
 
 The Windows bat-file to run GLOBIO 4.
 
-```bash
+```
 globio4.sh
 ```
 
 The Linux shell-file to run GLOBIO 4.
 
-```bash
+```
 run.bat
 ```
 
 The Windows bat-file to run a python script.
 
-```bash
+```
 run.sh
 ```
 
 The Linux shell-file to run a python script.
 
-```bash
+```
 run_arcgis.bat
 ```
 

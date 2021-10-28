@@ -1,4 +1,4 @@
-# Introduction
+# Description
 
 Land-use is an important input parameter of GLOBIO. At this moment a
 global high-resolution discrete land-use map is not available. This is
@@ -21,7 +21,7 @@ The Discrete Land-use Allocation module is implemented as a
 pre-processing module of GLOBIO 4 and can be run in the GLOBIO 4
 framework.
 
-# Land-use types
+## Land-use types
 
 The Land-use Allocation module is developed to be highly flexible
 regarding to the input it needs. During the development process the
@@ -39,7 +39,7 @@ following land-use types were used.
 Which land-use types to use can be specified in the configuration file
 of the module.
 
-# Input datasets
+# Data needs
 
 The Land-use Allocation module uses the following input datasets.
 ```
@@ -122,7 +122,7 @@ Grazing;pasture
 Forestry;forestry
 ```
 
-# Output datasets
+# Outputs
 
 The Land-use Allocation module will calculate the following output
 datasets.

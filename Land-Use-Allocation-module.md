@@ -147,7 +147,7 @@ The directory \\Calculations contains the following files of the Land Use Alloca
 ## Directory - LandAllocation
 
 The directory \\LandAllocation contains additional Python modules used
-for the Discrete Land-use Allocation calculation. The following Python
+for the Land Use Allocation module. The following Python
 modules are present:
 - ClaimFile.py
   - A class for reading land-use claim files.

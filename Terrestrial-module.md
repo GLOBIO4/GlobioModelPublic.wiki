@@ -58,9 +58,16 @@ The directory \\Calculations contains the following files of the Terrestrial mod
 - GLOBIO_CalcTerrestrialMSA.py
   - Calculates the overall MSA impact.
 
+## Directory - Config
+
+The directory \\Config contains the following files of the Terrestrial module:
+
+- Globio_Modules.glo
+  - Defines the predefined Terrestrial calculation modules.
+
 ## Directory - Scripts
 
-The directory \\Calculations contains the following files of the Terrestrial module:
+The directory \\Scripts contains the following files of the Terrestrial module:
 
 - Run_All.glo
   - Executes a full run of the terrestric part of GLOBIO.

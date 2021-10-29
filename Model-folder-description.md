@@ -93,7 +93,9 @@ The following GLOBIO configuration common files are present:
 - Globio_Config.glo
   - Defines additional predefined global variables and sets initial values. The variables defined here are not required by the GLOBIO application. They are used in the defined calculation modules.
 - Globio_ConfigLinux.glo
-  - Optional. Defines additional predefined global variables and sets initial values when running under Linux. If this file is not found the default *Globio_Config.glo* file is used.
+  - Optional. Defines additional predefined global variables and sets initial values when running under Linux. If this file is not found the - Globio_Modules.glo
+  - Defines the predefined Terrestrial calculation modules.
+default *Globio_Config.glo* file is used.
 - Globio_Utilities.glo
   - Defines the predefined utility modules.
 
@@ -166,7 +168,12 @@ data for the Aquatic module.
 
 ## Directory - Scripts
 
-The directory \\Scripts contains some example GLOBIO run scripts.
+The directory \\Scripts contains some example GLOBIO run scripts. The following
+files are present:
+- Run_All.glo
+  - Executes a full run of the terrestric part of GLOBIO.
+- Settlements.glo
+  - Calculates the settlements land-use.
 
 ## Directory - Suitability
 

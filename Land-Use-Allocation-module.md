@@ -142,19 +142,19 @@ Calculating the various summarized cell areas is optional.
 
 ## Calculation: GLOBIO_CalcDiscreteLanduseAllocation.py
 
-### Description
+**Description**
 
 Calculates the discrete land-use allocation.
 
-### Data needs
+**Data needs**
 
 p.m.
 
-### Outputs
+**Outputs**
 
 p.m.
 
-# Module folder description
+# ~~Module folder description~~
 
 ## Directory - Calculations
 

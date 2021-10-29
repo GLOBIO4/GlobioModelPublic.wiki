@@ -7,13 +7,13 @@ environmental pressures. In addition to these submodules several
 preprocessing modules are available to create various input dataset for
 the Aquatic module.
 
-# Resolution
+## Resolution
 
 The Aquatic module is designed to work with various raster resolutions.
 The created submodules are tested using rasters with a 30 arc-sec
 resolution. Using 5 arc-min raster should be possible but is not tested.
 
-# Water types
+## Water types
 
 The Aquatic module is developed to be highly flexible regarding to the
 input it needs. During the development process the following water types
@@ -30,7 +30,7 @@ were used.
 
 Water types from different sources are converted to these water types.
 
-# Working with fractions
+## Working with fractions
 
 The Aquatic module calculates biodiversity impacts (MSA) for the
 watertypes mentioned above. In contrast to the terrestric types of
@@ -48,7 +48,7 @@ where the corresponding watertypes have a fraction which is greater than
 When combining intermediate MSA rasters of different watertypes the
 final MSA is calculated by weighting the seperate MSA by fraction.
 
-# Data needs
+## Input datasets
 
 The Aquatic module uses the following input datasets.
 
@@ -79,7 +79,7 @@ The Aquatic module uses the following input datasets.
 Most of these input dataset can be create using the various
 preprocessing modules.
 
-# Outputs
+## Output datasets
 
 The Aquatic module will calculate the following output datasets.
 
@@ -93,8 +93,440 @@ The Aquatic module will calculate the following output datasets.
 When calculating the output data sets various intermediate data sets are
 created.
 
+# Preprocessing Calculations
 
-# Module folder description
+## Calculation: GLOBIO_AquaticConnectedRivers.py
+
+### Description
+
+Converts connected riversegments to rivers (multi-lines).
+
+### Data needs
+
+Shapefile with river segments.
+
+### Outputs
+
+Shapefile with connected river segments.
+
+```
+Input:        Shapefile with river segments.                              RIV
+Output:       Shapefile with connected river segments.                    OUT
+Pseudocode:   for all river segments from RIV do:
+                CON = get connected lines to segment start/endpoint.
+                Convert CON to multi-line.
+                Add multi-line to OUT.
+```
+
+## Calculation: GLOBIO_AquaticConvert.py
+
+### Description
+
+Performs several conversion actions.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticDrainageToRivers.py
+
+### Description
+
+Extracts riversegments based on a discharge threshold.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticDrainageToRivers_V2.py
+
+### Description
+
+Extracts riversegments based on a discharge threshold.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticFractions.py
+
+### Description
+
+Merges watertype fractions from different sources to one set of watertype fractions.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticFragmentationDamDensity.py
+
+### Description
+
+Calculates the damdensity as an indicator for river fragmentation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticFragmentationFragmentLength.py
+
+### Description
+
+Calculates the river fragment length as an indicator for river fragmentation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticFragmentationRCI.py
+
+### Description
+
+Calculates the River Connectivity Index (RCI) as an indicator for river fragmentation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticLakeReservoirFractions.py
+
+### Description
+
+Calculates fractions for lakes and reservoirs.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticRiverFractions.py
+
+### Description
+
+Calculates fractions for rivers.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticRiverFractions_V2.py
+
+### Description
+
+Calculates fractions for rivers.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticRiverFragments.py
+
+### Description
+
+Creates river fragments (i.e. parts separated by dams) from river segments.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticSplitRivers.py
+
+### Description
+
+Splits river segments at (nearby) dams.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_AquaticStreamflow30sec
+
+### Description
+
+Creates a 30sec raster with downscaled (pcr-globwb) streamflow discharge.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+# Calculations
+
+## Calculation: GLOBIO_CalcAquaticAAPFD.py
+
+### Description
+
+Calculates the Ammended Annual Proportional Flow Deviation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticFRHLU.py
+
+### Description
+
+Calculates the anthropogenic landuse fractions in upstream catchments (FRHLU).
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticFloodplainAAPFDMSA.py
+
+### Description
+
+Calculates the AAPFD MSA for floodplains..
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticFloodplainMSA.py
+
+### Description
+
+Calculates the aquatic MSA for floodplains.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticLakeDeepMSA.py
+
+### Description
+
+Calculates the aquatic MSA for deep lakes.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticLakeReservoirCyanoBacteria.py
+
+### Description
+
+Calculates the concentration cyano bacteria in lakes and reservoirs.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticLakeReservoirWaterTemperature.py
+
+### Description
+
+Calculates the median surface water temperature across months in lakes and reservoirs.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticLakeShallowMSA.py
+
+### Description
+
+Calculates the aquatic MSA for shallow lakes.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticMSA.py
+
+### Description
+
+Calculates the total aquatic MSA.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticReservoirMSA.py
+
+### Description
+
+Calculates the aquatic MSA for reservoirs.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticRiverAAPFDMSA.py
+
+### Description
+
+Calculates the AAPFD MSA for rivers.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticRiverFRHLUMSA.py
+
+### Description
+
+Calculates the landuse MSA for rivers.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticRiverFragmentationMSA.py
+
+### Description
+
+Calculates the aquatic MSA for river fragmentation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticRiverMSA.py
+
+### Description
+
+Calculates the aquatic MSA for rivers.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticWetlandFloodplainFRHLUMSA.py
+
+### Description
+
+Calculates the aquatic landuse MSA for wetlands and floodplains.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcAquaticWetlandLossFractions.py
+
+### Description
+
+Calculates the fractions of loss and actual wetlands.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+# ~~Module folder description~~
 
 ## Directory - Calculations
 

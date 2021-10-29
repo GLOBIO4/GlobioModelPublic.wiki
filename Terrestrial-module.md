@@ -1,5 +1,5 @@
 
-# Description
+# Introduction
 
 The terrestrial module consists of 6 impact modules each quantified in
 terms of the mean species abundance (MSA). The impact modules are:

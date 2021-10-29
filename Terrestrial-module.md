@@ -36,7 +36,6 @@ Calculates the MSA impact of an increase in global mean temperature induced by c
 
   RASTER ClimateChangeMSA_plants = $OutDir;\ClimateChangeMSA_$ScenarioYear;_$ExtentStr;_plants.tif
 
-
 ## Calculation: GLOBIO_CalcDominantLanduse.py
 
 ### Description
@@ -45,15 +44,177 @@ Calculates dominant land-use.
 
 ### Data needs
 
+p.m.
+
 ### Outputs
-
-#@@@@@@@@@@@@@@@@
-
-# Data needs
 
 p.m.
 
-# Outputs
+## Calculation: GLOBIO_CalcHumanEncroachmentMSA.py
+
+### Description
+
+Calculates the MSA impact of human encroachment, facilitated through access provided by land-use.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcHumanEncroachmentMSA_V2.py
+
+### Description
+
+Calculates the MSA impact of human encroachment, facilitated through access provided by land-use. This version uses settlement shapefiles as input.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcHumanEncroachmentMSA_V3.py
+
+### Description
+
+Calculates the MSA impact of human encroachment, facilitated through access provided by land-use. In this version the formula are updated.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcInfraDisturbanceMSA.py
+
+### Description
+
+Calculates the MSA impact of the disturbance of natural habitat through the proximity of infrastructure.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcInfraFragmentationMSA.py
+
+### Description
+
+Calculates the MSA impact of the fragmentation of natural habitat by both land-use and infrastructure;
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcLanduseBiomesMSA.py
+
+### Description
+
+Calculates the MSA impact of eradication or modification of natural habitat through land-use. Uses a one-to-one lookup file.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcLanduseMSA.py
+
+### Description
+
+Calculates the MSA impact of eradication or modification of natural habitat through land-use. Uses a one-to-one lookup file.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcNaturalLanduse.py
+
+### Description
+
+Calculates natural land-use.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcNDepositionMSA.py
+
+### Description
+
+Calculates the MSA impact of eutrophication induced by atmospheric nitrogen deposition.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcSettlements.py
+
+### Description
+
+Calculates settlements landuse.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcSettlementDistance.py
+
+### Description
+
+Calculates the nearest distance to settlements.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
+
+## Calculation: GLOBIO_CalcTerrestrialMSA.py
+
+### Description
+
+Calculates the overall MSA impact.
+
+### Data needs
+
+p.m.
+
+### Outputs
 
 p.m.
 

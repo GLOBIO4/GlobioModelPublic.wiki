@@ -16,6 +16,39 @@ MSA values of the individual impacts. In this calculation it is assumed
 that the direct land-use impacts of agriculture and urban areas take
 precedence over all other impacts.
 
+# Calculations
+
+## Calculation: GLOBIO_CalcClimateChangeMSA.py
+
+### Description
+
+Calculates the MSA impact of an increase in global mean temperature induced by climate change.
+
+### Data needs
+
+  FLOAT TemperatureChange = 0.637046992778778 # Degrees Celcius of temperature change since the industrial revolution
+
+  FILE WaterLookupFile = $LookupDir;\WaterAreasFilter.csv
+
+### Outputs
+
+  RASTER ClimateChangeMSA_wbvert = $OutDir;\ClimateChangeMSA_$ScenarioYear;_$ExtentStr;_wbvert.tif
+
+  RASTER ClimateChangeMSA_plants = $OutDir;\ClimateChangeMSA_$ScenarioYear;_$ExtentStr;_plants.tif
+
+
+## Calculation: GLOBIO_CalcDominantLanduse.py
+
+### Description
+
+Calculates dominant land-use.
+
+### Data needs
+
+### Outputs
+
+#@@@@@@@@@@@@@@@@
+
 # Data needs
 
 p.m.

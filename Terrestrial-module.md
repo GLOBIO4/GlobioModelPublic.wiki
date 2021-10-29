@@ -20,17 +20,17 @@ precedence over all other impacts.
 
 ## Calculation: GLOBIO_CalcClimateChangeMSA.py
 
-### Description
+**Description**
 
 Calculates the MSA impact of an increase in global mean temperature induced by climate change.
 
-### Data needs
+**Data needs**
 
   FLOAT TemperatureChange = 0.637046992778778 # Degrees Celcius of temperature change since the industrial revolution
 
   FILE WaterLookupFile = $LookupDir;\WaterAreasFilter.csv
 
-### Outputs
+**Outputs**
 
   RASTER ClimateChangeMSA_wbvert = $OutDir;\ClimateChangeMSA_$ScenarioYear;_$ExtentStr;_wbvert.tif
 

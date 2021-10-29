@@ -1,4 +1,4 @@
-# Description
+# Introduction
 
 The Aquatic module is implemented as different separate submodules of
 GLOBIO 4 and can be run in the GLOBIO 4 framework. The Aquatic module

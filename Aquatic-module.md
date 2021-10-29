@@ -7,13 +7,13 @@ environmental pressures. In addition to these submodules several
 preprocessing modules are available to create various input dataset for
 the Aquatic module.
 
-## Resolution
+# Resolution
 
 The Aquatic module is designed to work with various raster resolutions.
 The created submodules are tested using rasters with a 30 arc-sec
 resolution. Using 5 arc-min raster should be possible but is not tested.
 
-## Water types
+# Water types
 
 The Aquatic module is developed to be highly flexible regarding to the
 input it needs. During the development process the following water types
@@ -30,7 +30,7 @@ were used.
 
 Water types from different sources are converted to these water types.
 
-## Working with fractions
+# Working with fractions
 
 The Aquatic module calculates biodiversity impacts (MSA) for the
 watertypes mentioned above. In contrast to the terrestric types of

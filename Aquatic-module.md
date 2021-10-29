@@ -109,6 +109,8 @@ Shapefile with river segments.
 
 Shapefile with connected river segments.
 
+**Pseudocode**
+
 ```
 Input:        Shapefile with river segments.                              RIV
 Output:       Shapefile with connected river segments.                    OUT

@@ -218,7 +218,7 @@ p.m.
 
 p.m.
 
-# Module folder description
+# ~~Module folder description~~
 
 ## Directory - Calculations
 

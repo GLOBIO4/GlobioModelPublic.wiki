@@ -21,7 +21,7 @@ The Discrete Land-use Allocation module is implemented as a
 pre-processing module of GLOBIO 4 and can be run in the GLOBIO 4
 framework.
 
-# Data needs
+## Land-use types
 
 The Land-use Allocation module is developed to be highly flexible
 regarding to the input it needs. During the development process the
@@ -38,6 +38,8 @@ following land-use types were used.
 ```
 Which land-use types to use can be specified in the configuration file
 of the module.
+
+## Input datasets
 
 The Land-use Allocation module uses the following input datasets.
 ```
@@ -120,7 +122,7 @@ Grazing;pasture
 Forestry;forestry
 ```
 
-# Outputs
+## Output datasets
 
 The Land-use Allocation module will calculate the following output
 datasets.
@@ -135,6 +137,22 @@ datasets.
 ```
 
 Calculating the various summarized cell areas is optional.
+
+# Calculations
+
+## Calculation: GLOBIO_CalcDiscreteLanduseAllocation.py
+
+### Description
+
+Calculates the discrete land-use allocation.
+
+### Data needs
+
+p.m.
+
+### Outputs
+
+p.m.
 
 # Module folder description
 

@@ -1,4 +1,4 @@
-# Description
+# Introduction
 
 Land-use is an important input parameter of GLOBIO. At this moment a
 global high-resolution discrete land-use map is not available. This is

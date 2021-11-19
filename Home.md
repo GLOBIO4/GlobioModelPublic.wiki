@@ -1,29 +1,17 @@
 # Introduction
 
-The GLOBIO model of PBL is designed to assess past, present and future
-human-induced changes in biodiversity at regional to global scales. From
-2015 through 2017, the GLOBIO model will be updated to better serve
-upcoming biodiversity assessments and policy questions. The updated
-version of the model (GLOBIO 4) will include additional environmental
-drivers of biodiversity as well as additional biodiversity indicators,
-including indicators of habitat extent, species diversity and ecosystem
-services. Thus, the model will be better suited to capture the
-multi-dimensionality of biodiversity.
+Human activities are causing major changes in biodiversity and ecosystems across the globe. Models are indispensable to quantify these changes and assess the effectiveness of measures to conserve and restore nature. The GLOBIO model is developed by [PBL Netherlands Environmental Assessment Agency](www.pbl.nl/en) in collaboration with various partners and is designed to inform and support policy-makers by quantifying global human impacts on biodiversity and ecosystems. The model is tightly connected to PBL’s [IMAGE model](https://models.pbl.nl/image/index.php/Welcome_to_IMAGE_3.0_Documentation): an integrated assessment model that simulates the global environmental consequences of human activities. Over the past years, the IMAGE-GLOBIO framework has been extensively used for environmental assessments, for example for the Convention on Biological Diversity (CBD) and the Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services (IPBES).
 
-Moreover, the model needs to be revised in order to be more flexible
-with respect to its input data. The current GLOBIO model is strongly
-linked to specific input data. For example, land-use and land-cover
-(LULC) input to GLOBIO was derived from the GLC2000 land-cover map, with
-some of the GLC2000 classes even hard-coded within the source code of
-the model. Substituting such source maps with other maps and associated
-classification schemes was therefore rather complicated and time
-consuming.
+GLOBIO serves multiple purposes
+GLOBIO can be used to quantify various policy-relevant dimensions of human-nature interactions, including:
+* Benefits that people obtain from nature (ecosystem services, also called nature’s contributions to people or nature-based solutions)
+* Impacts of human activities on biodiversity and ecosystem services
+* Production- and consumption-based biodiversity impacts (‘footprints’)
+* Patterns and trends in biodiversity and ecosystem services under future socio-economic development scenarios
+* The effectiveness of large-scale policy options for conserving biodiversity and ecosystem services
 
-Finally, the previous GLOBIO model is not well-suited to deal with a
-series of input data, such as time series data or input data resulting
-from different scenario settings. Large parts of the pre-processing and
-post-processing of the input and output data needed to be done
-file-by-file, which was time consuming and cumbersome.
+
+
 
 # Objectives
 

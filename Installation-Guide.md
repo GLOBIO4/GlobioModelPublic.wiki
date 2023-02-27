@@ -363,3 +363,34 @@ For using TauDEM in GLOBIO add the following lines to the *globio4.bat* or
 ### Set TAUDEM var.
 export TAUDEMPATH=/usr/local/src/taudem/bin
 ```
+
+## Setting paths in script file *globio.bat* or *run.sh*
+
+After successfully installing all the required packages and GLOBIO source files you should adapt the paths in the *globio4.bat* or *run.sh* script file.
+
+Edit paths and settings in *globio4.bat* or *run.sh* script file as follows:
+```
+@REM ### Activate globio environment.
+call <Anaconda3_directory>\condabin\conda activate globio41
+
+@REM ### Set GLOBIO4 env. var.
+set GLOBIO4=<GLOBIO4_base_directory>
+
+@REM ### Set PYTHON env. vars.
+set PYTHONEXEPATH=<Anaconda3_directory>\envs\globio41
+set PYTHONEXE=%PYTHONEXEPATH%\python.exe
+
+@REM ### Set GRASS env. vars.
+set GRASS=<GRASS_directory>\grass78
+set GISBASE=%GRASS%
+
+@REM ### Set TauDEM path.
+set TAUDEMPATH=%PYTHONEXEPATH%\Library\bin\
+
+@REM ### Set PYTHONPATH env. var.
+set PYTHONPATH=%GLOBIO4%;%GRASS%\etc\python
+
+@REM ### Run globio Python script.
+%PYTHONEXE% %GLOBIO4%\GlobioModel\Core\Globio4.py %1 %2
+```
+

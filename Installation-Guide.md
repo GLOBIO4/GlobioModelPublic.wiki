@@ -356,7 +356,7 @@ When successful some usage information should be shown.
 
 ## Using in GLOBIO
 
-For using TauDEM in GLOBIO add the following lines to the *globio4.bat* and
+For using TauDEM in GLOBIO add the following lines to the *globio4.bat* or
 *run.sh* scripts which are located in the main GLOBIO directory.
 
 ```

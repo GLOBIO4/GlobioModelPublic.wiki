@@ -1,14 +1,3 @@
-# Text style convention
-This installation guide uses the following text style convention:
-
-&nbsp;&nbsp;\<plain text>
-
-```
-  <commandprompt commands, or screen input>
-```
-> ```
->   <command responses>
-> ```
 # Installing GLOBIO 4.1 environment
 
 This page describes how to install the software needed to run GLOBIO
@@ -50,6 +39,18 @@ machine.
 All software used to realize GLOBIO 4 is free available and open source
 software.
 
+## Text style convention
+This installation guide uses the following text style convention:
+
+&nbsp;&nbsp;\<plain text>
+
+```
+  <commandprompt commands, or screen input>
+```
+> ```
+>   <command responses>
+> ```
+
 ## Install Anaconda3
 To get Anaconda3 select the preferred version and download the setup
 file from *https://www.anaconda.com*.
@@ -61,11 +62,13 @@ During installation select or type:
 ```
 All Users
 C:\Anaconda3
-Add Anaconda3 to the system PATH environment variable       OFF
+Add Anaconda3 to the system PATH environment variable       ON
 Register Anaconda3 as the system Python 3.8                 ON
 ```
 
 ## Add the conda path to the Windows PATH
+
+NOTE: This should be done automatically by your Anaconda installer if you check the "Add Anaconda3 to the system PATH environment variable" box. If you did not, this is how to do it (else skip to the next section):
 
 For running the Conda command the path to the Conda execuable must be
 added to the Windows system path. Use an existing or open a new "Command
@@ -99,12 +102,10 @@ existing** "Command Prompt" window(s) and **open a new one**!
 
 ## Update Conda (optional)
 
-To update Conda with the latest version open a "Command Prompt" and
+To update Conda with the latest version open a command prompt (e.g. the Anaconda Prompt) and
 type:
 
 ```
-cd \Anaconda3
-
 conda update -n base -c defaults conda
 ```
 
@@ -119,14 +120,14 @@ own virtualenv with the name *globio41*.
 Use an existing or open a new "Command Prompt" and type:
 
 ```
-conda create \--name globio41
+conda create -n globio41 python=3.9
 
 Proceed (\[y\]/n)? y
 ```
 
 ## Activate the virtualenv globio41
 
-Use the "Command Prompt" and type:
+Use the command prompt and type:
 
 ```
 conda activate globio41
@@ -172,106 +173,34 @@ conda install -c conda-forge shapely
 conda install -c conda-forge netcdf4
 ```
 
+Anaconda may take a long time to find a valid combination of the above packages. The intention is to add an exported environment yaml to the public GLOBIO model to make the installation of the conda environment easier.
+
 ## Install TauDEM (optional)
 
 For running some GLOBIO Aquatic modules TauDEM must be installed.
-
-Use the "Command Prompt" and type (make sure that the *globio41*
-virtualenv is activated):
-
-```
-conda install -c conda-forge taudem
-```
-
-When installing, you possibly get the following message:
-
-> ```
-> The following packages will be DOWNGRADED:
-> gdal                  3.2.0-py39h6795fcd_0 --> 3.1.4-py39hda8168b_0
-> libgdal                   3.2.0-h0d43894_0 --> 3.1.4-h0e5aa5a_0
-> ```
-
-This message can be ignored.
-
-## Install GRASS
-
-GRASS GIS for Windows is not available as an Anaconda3 package so this
-program is installed outside the *globio41* virtualenv.
-
-To get GRASS GIS download the standalone installer from
-*https://grass.osgeo.org/download/windows*.
-
-Run the setup file, for instance `WinGRASS-7.8.4-1-Setup-x86_64.exe`.
-
-During installation select or type:
-```
-Install Dir
-    C:\Program Files\GRASS GIS 7.8
-Important MS Dlls                           ON
-Download msvc\*                             YES
-```
-
-## Tip - Check the installed packages and versions
-
-To check installed Conda packages use the "Command Prompt" and type:
-
-```
-conda activate globio41
-
-conda list
-```
-
-> ```
-> # packages in environment at C:\Anaconda3\envs\globio41:
-> #
-> # Name Version Build Channel
-> astroid 2.4.2 py39hde42818_1 conda-forge
-> blosc 1.20.1 ha925a31_0 conda-forge
-> boost-cpp 1.74.0 hd4e6614_0 conda-forgebrotli 1.0.9 ha925a31_3 conda-forge
-> ...
-> ```
-
-## Tip - Check the installation
-
-To check the installation use the "Command Prompt" and type:
-
-```
-conda activate globio41
-
-python
-```
-
-> ```
-> Python 3.9.0 | packaged by conda-forge | (default, Oct 14 2020, 22:54:35) [MSC v.1916 64 bit (AMD64)] on win32
-> Type "help", "copyright", "credits" or "license" for more information.
-> ```
-
-Import the installed Python libraries. Type (use Ctrl-Z to exit Python):
-
-```
-import numpy
-import osgeo.gdal
-...
-...
-Ctrl-Z
-```
-For running GLOBIO special command files (.bat) will be provided.
-
-# Installing TauDEM on Ubuntu 16.4
 
 TauDEM (Terrain Analysis Using Digital Elevation Models) is a suite of
 Digital Elevation Model (DEM) tools for the extraction and analysis of
 hydrologic information from topography as represented by a DEM
 (http://hydrology.usu.edu/taudem/taudem5).
 
-This page describes how to install TauDEM on a Ubuntu 16.4 LTS
-server. For Linux the software must be compiled from source.
+### Installing TauDEM on Windows
+
+Installing TauDEM on Windows is straightforward.
+Use the command prompt and type (make sure that the *globio41* virtualenv is activated):
+
+```
+conda install -c conda-forge taudem
+```
+### Installing TauDEM on Ubuntu 16.4
+
+For Linux machines TauDEM must be compiled from source.
 
 TauDEM has the following dependencies:
 -   GDAL 2.1 development files.
 -   Message Passing Interface (MPI).
 
-## Installation
+#### Installation
 
 To get the TauDEM source code download it from the GitHu repository:
 <https://github.com/dtarb/TauDEM>. Use the download button and download
@@ -342,7 +271,7 @@ make
 
 When successful the binaries are located in */usr/local/src/taudem/src*.
 
-## Tip - Check the installation
+#### Tip - Check the installation
 
 Do a simple test and run the *aread8* tool:
 
@@ -354,7 +283,7 @@ mpiexec -np 3 ./aread8
 
 When successful some usage information should be shown.
 
-## Using in GLOBIO
+### Using in GLOBIO
 
 For using TauDEM in GLOBIO add the following lines to the *globio4.bat* or
 *run.sh* scripts which are located in the main GLOBIO directory.
@@ -363,6 +292,44 @@ For using TauDEM in GLOBIO add the following lines to the *globio4.bat* or
 ### Set TAUDEM var.
 export TAUDEMPATH=/usr/local/src/taudem/bin
 ```
+
+## Install GRASS
+
+GRASS GIS for Windows is not available as an Anaconda3 package so this
+program is installed outside the *globio41* virtualenv.
+
+To get GRASS GIS download the standalone installer from
+*https://grass.osgeo.org/download/windows*.
+
+Run the setup file, for instance `WinGRASS-7.8.4-1-Setup-x86_64.exe`.
+
+During installation select or type:
+```
+Install Dir
+    C:\Program Files\GRASS GIS 7.8
+Important MS Dlls                           ON
+Download msvc\*                             YES
+```
+
+## Tip - Check the installed packages and versions
+
+To check installed Anaconda packages use the command prompt and type:
+
+```
+conda activate globio41
+
+conda list
+```
+
+> ```
+> # packages in environment at C:\Anaconda3\envs\globio41:
+> #
+> # Name Version Build Channel
+> astroid 2.4.2 py39hde42818_1 conda-forge
+> blosc 1.20.1 ha925a31_0 conda-forge
+> boost-cpp 1.74.0 hd4e6614_0 conda-forgebrotli 1.0.9 ha925a31_3 conda-forge
+> ...
+> ```
 
 ## Setting paths in script file *globio.bat* or *run.sh*
 

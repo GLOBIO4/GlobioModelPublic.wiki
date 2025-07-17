@@ -1,7 +1,7 @@
 # Installing GLOBIO 4.1 environment
 
 > [!WARNING]  
-> The installation instructions on this page are for a previous version of GLOBIO (v4.1). For installing the latest version of GLOBIO, see the root `README.md`. This wiki page is kept available for those aiming to work with the v4.1 version of GLOBIO.
+> The installation instructions on this page are for a previous version of GLOBIO (v4.1). For installing the latest version of GLOBIO, see the root [`README.md`](https://github.com/GLOBIO4/GlobioModelPublic/blob/main/README.md). This wiki page is kept available for those aiming to work with the v4.1 version of GLOBIO.
 
 This page describes how to install the software needed to run GLOBIO
 4.1 on Windows 10 Pro and Windows 2016 (not tested).
